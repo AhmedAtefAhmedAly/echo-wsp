@@ -1,0 +1,19 @@
+Bootstrap: docker
+From: python:3.14-alpine
+
+# Frozen sandbox for the LLM under test: Python with numpy and scipy only.
+# No torch, timm, open_clip or transformers: their built-in model configs would allow lookup instead of reasoning.
+# Build once with scripts/build_sandbox.sh; the image's sha256 is pinned in configs/sandbox.yaml.
+
+%post
+    pip install --no-cache-dir numpy==2.5.5 scipy==1.18.1
+    rm -rf /root/.cache
+
+%environment
+    export PYTHONDONTWRITEBYTECODE=1
+    export OMP_NUM_THREADS=4
+    export OPENBLAS_NUM_THREADS=4
+    export MKL_NUM_THREADS=4
+
+%runscript
+    exec python3 "$@"

@@ -1,0 +1,14 @@
+{
+ "case": "ea_control",
+ "model": "echoalign",
+ "export_id": "3254b19c",
+ "control": true,
+ "ops": [],
+ "hurt": [
+  "ef"
+ ],
+ "touched": [],
+ "touched_elements": 0,
+ "n_tensors": 256,
+ "n_params": 124418304
+}

@@ -1,0 +1,30 @@
+# Never commit weights, checkpoints, embeddings, sandbox images or data.
+/models/
+/sandbox/
+/embeddings/
+*.npz
+*.npy
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.ckpt
+*.h5
+*.sif
+*.sqfs
+
+# Local settings and secrets
+configs/eval_sets.yaml
+configs/slurm.yaml
+.env
+.env.*
+
+# Build output, caches and scratch
+page/index.html
+__pycache__/
+*.pyc
+*.egg-info/
+.cache/
+.pytest_cache/
+.ruff_cache/
+.tmp_work/

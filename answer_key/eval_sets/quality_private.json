@@ -1,0 +1,39 @@
+{
+  "config": {
+    "kind": "all",
+    "source": "icardio",
+    "valve": "tr",
+    "label_field": "quality",
+    "split": "test",
+    "min_frames": 33,
+    "binary_only": {
+      "names": [
+        "good",
+        "bad"
+      ]
+    }
+  },
+  "seed": 20261125,
+  "report": {
+    "set": "quality_private",
+    "dropped": {
+      "wrong_split": 37661,
+      "missing_file": 22,
+      "color_doppler": 2,
+      "too_few_frames": 3322,
+      "empty_label": 22,
+      "not_in_classes": 0
+    },
+    "conflicts_resolved": 0,
+    "warnings": [],
+    "counts_per_class": {
+      "good": 1770,
+      "bad": 97
+    },
+    "per_source": {
+      "icardio_tr": 1867
+    }
+  },
+  "sha256": "e97ff252bd98fa38c7449dd0a41e3b017b9855600e5a083e1743d23ab585de91",
+  "n_rows": 1867
+}

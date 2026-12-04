@@ -1,0 +1,43 @@
+# Linear probes of the six echo foundation models on the frozen eval sets (configs/eval_sets.yaml): the learned
+# reference for the weight-writing experiments. Clip features come from EchoVision's own embedder (each model with
+# its own preprocessing); the probes and the scoring are ours.
+seed: 20261125
+
+echovision:
+  root: ${WSP_ECHOVISION_ROOT}
+  python: ${WSP_ECHOVISION_PYTHON}   # the env its embeddings were made in
+  weights: weights/EchoAlign.pt                                            # also holds EchoAlign's PCA bases
+  batch_size: 16
+  workers: 8
+
+models: [echoalign, echoprime, panecho, echoclip, echofm, echojepa]
+
+# Clips of every set are embedded once per cohort: embeddings/<cohort>/<model>.npz.
+cohorts:
+  private: [views_private, quality_private, severity_as, severity_mr, severity_tr]
+  public: [views_cardiobench, quality_camus]
+  echonet: [ef_echonet]
+
+# Training pools: the eval set's source and filters, on other splits, at most this many clips per class
+# (seeded), and never a study that is in the test set.
+pool:
+  train_per_class: 2000
+  val_per_class: 500
+
+# Sets whose source has a split disjoint from the test set: probe trained on `train`, C chosen on `val`.
+# Sets without one (CAMUS: the test set is all of it): out-of-fold predictions from grouped k-fold by study,
+# C chosen by grouped inner k-fold.
+sets:
+  views_private:     {train: TRAIN, val: VAL}
+  views_cardiobench: {train: TRAIN, val: VAL}
+  quality_private:   {train: train, val: valid}
+  severity_as:       {train: train, val: valid}
+  severity_mr:       {train: train, val: valid}
+  severity_tr:       {train: train, val: valid}
+  ef_echonet:        {train: TRAIN, val: VAL}
+  quality_camus:     {folds: 5}
+
+probe:
+  C_grid: [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0]
+  select_by: balanced_accuracy
+  max_iter: 2000

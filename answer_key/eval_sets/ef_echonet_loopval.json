@@ -1,0 +1,31 @@
+{
+  "config": {
+    "kind": "pool_val",
+    "of": "ef_echonet",
+    "per_class": 150,
+    "binary_only": {
+      "names": [
+        "normal_ef",
+        "reduced_ef"
+      ]
+    }
+  },
+  "seed": 20261125,
+  "report": {
+    "set": "ef_echonet_loopval",
+    "dropped": {
+      "not_val": 3672
+    },
+    "conflicts_resolved": 0,
+    "warnings": [],
+    "counts_per_class": {
+      "normal_ef": 150,
+      "reduced_ef": 150
+    },
+    "per_source": {
+      "echonet_dynamic": 300
+    }
+  },
+  "sha256": "0312f4102f17f4d4c39f91c9a0ee1d28770470dfb32325287d6096fd88123f6c",
+  "n_rows": 300
+}

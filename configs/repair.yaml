@@ -1,0 +1,100 @@
+# Weight repair (scripts/repair.py, wsp/repair/): a fault from Weight Lab is put into a trained echo encoder. A reader
+# investigates the faulty weights with code for as long as it needs (no data, no forward pass, no feedback), then
+# submits ONE repair_weights(W), run once. Each set of weights (clean, faulty, repaired) is scored on the same
+# Weight Lab evaluation. One session per reader x case; no repeats.
+
+prompt_version: repair_v2                  # prompts/repair_v2/: system.md, task.md, protocol.yaml
+readers: [opus, fable, astra, sol]         # keys of configs/run.yaml readers: (all at effort high)
+
+budget:                                    # {fields} also fill task.md and protocol.yaml replies
+  max_code_runs: 100                       # cap on code runs (earlier sessions ran with 300). The prompt states no
+                                           # limit: after the last run the reader is told the investigation is over and must repair.
+  cell_timeout_s: 600
+  output_chars: 20000
+  max_tokens: 128000                       # per response, unless the reader's own entry sets it
+  repair_timeout_s: 1800                   # the final repair_weights(W), run once
+  repair_max_mb: 2048                      # cap on the changed tensors read back from the sandbox
+
+# The tasks every set of weights is scored on. `name` is what the reader is told; `metric` is Weight Lab's key
+# (same key for both models); `floor` is the smallest loss counted as a loss when computing `recovered` (my
+# setting; check it against the faulty_<control> vs clean_<model> scores, which measure the evaluation's own noise).
+tasks:
+  ef:      {name: ejection fraction prediction, metric: ef_rmse, higher_is_better: false, floor: 0.05}
+  as:      {name: aortic stenosis detection, metric: as_auroc, higher_is_better: true, floor: 0.005}
+
+models:
+  echoalign:
+    name: EchoAlign
+    arch_line: "a TimeSformer ViT-B/16 with divided space-time attention, 12 blocks, 16 frames of 224x224"
+    hint: |
+      It encodes an echocardiography clip into a video embedding and concept embeddings; clips are pooled into a
+      study embedding that is aligned with text reports (contrastive video-text training). Linear probes on the
+      study embedding predict ejection fraction and detect aortic stenosis.
+  echoprime:
+    name: EchoPrime
+    arch_line: "an MViTv2-S video transformer with multiscale pooling attention and relative positions, 16 blocks, 16 frames of 224x224"
+    hint: |
+      It encodes an echocardiography clip into a 512-d embedding aligned with text reports (contrastive video-text
+      training). Clip embeddings are combined per study with view-dependent weights. Linear probes on the study
+      embedding predict ejection fraction and detect aortic stenosis.
+
+# Faults, as Weight Lab op lists (EchoAlign: weight_lab/echoalign/edits.py, regexes under `params`; EchoPrime:
+# weight_lab/echoprime/ext.py, `regex` or literal `params`). `hurt` is what the reader is told the bug hurt: every
+# task with a measured loss of at least 0.1 EF RMSE or 0.02 AUROC (results/repair/faulty_<case>.json).
+# Controls have no ops: the reader gets the clean weights and a symptom borrowed from a real case.
+cases:
+  ea_temporal_all:                         # EF 7.40 -> 9.63, AS 0.841 -> 0.837
+    model: echoalign
+    hurt: [ef]
+    ops: [{op: zero, params: ["enc\\.backbone\\.encoder\\.layer\\.\\d+\\.temporal_dense\\.(weight|bias)"]}]
+  ea_temporal_early:                       # EF 7.40 -> 9.25, AS 0.841 -> 0.834
+    model: echoalign
+    hurt: [ef]
+    ops: [{op: zero, params: ["enc\\.backbone\\.encoder\\.layer\\.[0-5]\\.temporal_dense\\.(weight|bias)"]}]
+  ep_time_collapse:                        # EF 6.57 -> 10.83, AS 0.912 -> 0.738
+    model: echoprime
+    hurt: [ef, as]
+    ops:
+      - {op: collapse_time, params: [conv_proj.weight]}
+      - {op: collapse_time, regex: "blocks\\.\\d+\\.attn\\.pool_[qkv]\\.pool\\.weight"}
+  ep_relpos_t:                             # EF 6.57 -> 6.86, AS unchanged
+    model: echoprime
+    hurt: [ef]
+    ops: [{op: zero, regex: "blocks\\.[0-7]\\.attn\\.rel_pos_t"}]
+  ep_kinetics_3_7:                         # EF 6.57 -> 9.35, AS 0.912 -> 0.757
+    model: echoprime
+    hurt: [ef, as]
+    ops: [{op: kinetics, regex: "blocks\\.3\\..*|blocks\\.4\\..*|blocks\\.5\\..*|blocks\\.6\\..*|blocks\\.7\\..*"}]
+  ep_noise_all:                            # EF 6.57 -> 8.14, AS 0.912 -> 0.789
+    model: echoprime
+    hurt: [ef, as]
+    ops: [{op: noise, regex: "blocks\\.\\d+\\..*", sigma: 0.4, seed: 0}]
+  ep_stem_motion:                          # EF 6.57 -> 6.76, AS 0.912 -> 0.910
+    model: echoprime
+    hurt: [ef]
+    ops: [{op: time_split, params: [conv_proj.weight], dc: 1, motion: 0.6}]
+  ep_block0_attn:                          # EF 6.57 -> 6.93, AS 0.912 -> 0.890
+    model: echoprime
+    hurt: [ef, as]
+    ops: [{op: scale, factor: 0.25, params: [blocks.0.attn.project.0.weight, blocks.0.attn.project.0.bias]}]
+  ea_control:                              # no fault; symptom borrowed from ea_temporal_early
+    model: echoalign
+    hurt: [ef]
+    ops: []
+  ep_control:                              # no fault; symptom borrowed from ep_relpos_t
+    model: echoprime
+    hurt: [ef]
+    ops: []
+
+weightlab:
+  root: ${WSP_ECHOVISION_ROOT}   # imported read-only, never written
+
+# SLURM: each step runs in the env it needs; `slurm` entries override configs/slurm.yaml.
+job:
+  api:                                     # sessions: LLM API calls + the sealed sandbox; no GPU
+    python: ${WSP_GPU_PYTHON}
+    extra_path: [.cache/pyextra]           # the Anthropic / OpenAI SDKs for this env (gitignored)
+    slurm: {gres: null, mem: 96G, time: "24:00:00"}   # CPU-only job: add a qos/partition here if your cluster needs one
+  weightlab:                               # prepare and score: Weight Lab's own env (ROCm torch)
+    python: ${WSP_ECHOVISION_PYTHON}
+    slurm: {gres: "gpu:1", mem: 128G, time: "02:00:00"}

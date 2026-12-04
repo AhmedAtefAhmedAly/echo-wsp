@@ -1,0 +1,40 @@
+{
+  "config": {
+    "kind": "all",
+    "source": "camus",
+    "classes": [
+      "Good",
+      "Medium",
+      "Poor"
+    ],
+    "binary": {
+      "names": [
+        "good",
+        "bad"
+      ],
+      "positive": [
+        "Medium",
+        "Poor"
+      ]
+    }
+  },
+  "seed": 20261125,
+  "report": {
+    "set": "quality_camus",
+    "dropped": {
+      "not_in_classes": 0
+    },
+    "conflicts_resolved": 0,
+    "warnings": [],
+    "counts_per_class": {
+      "Good": 505,
+      "Medium": 379,
+      "Poor": 116
+    },
+    "per_source": {
+      "camus": 1000
+    }
+  },
+  "sha256": "985c00611734bb3255a14e13f19744ca4a508950b2885747d49152bc94b65fc2",
+  "n_rows": 1000
+}

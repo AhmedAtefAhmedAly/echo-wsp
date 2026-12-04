@@ -1,0 +1,27 @@
+{
+ "case": "ep_block0_attn",
+ "model": "echoprime",
+ "export_id": "c7d3a98f",
+ "control": false,
+ "ops": [
+  {
+   "op": "scale",
+   "factor": 0.25,
+   "params": [
+    "blocks.0.attn.project.0.weight",
+    "blocks.0.attn.project.0.bias"
+   ]
+  }
+ ],
+ "hurt": [
+  "ef",
+  "as"
+ ],
+ "touched": [
+  "blocks.0.attn.project.0.weight",
+  "blocks.0.attn.project.0.bias"
+ ],
+ "touched_elements": 9312,
+ "n_tensors": 397,
+ "n_params": 34623872
+}

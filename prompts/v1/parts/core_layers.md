@@ -1,0 +1,1 @@
+The weights of the network's core layers, exactly as trained (float32): the stack of layers between its input stem and its output. The input stem or embedding, class tokens, the final normalization and all output heads are NOT available.

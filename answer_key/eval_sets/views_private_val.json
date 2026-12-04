@@ -1,0 +1,43 @@
+{
+  "config": {
+    "kind": "same_study_views",
+    "source": "private_views",
+    "split": "VAL",
+    "extra_equals": "Standard",
+    "min_frames": 33,
+    "classes": [
+      "A2C",
+      "A3C",
+      "A4C",
+      "PSAX Mitral",
+      "PLAX Standard"
+    ],
+    "new_class": "A5C",
+    "n_studies": 50
+  },
+  "seed": 20261125,
+  "report": {
+    "set": "views_private_val",
+    "dropped": {
+      "wrong_split": 2134903,
+      "wrong_extra": 94456
+    },
+    "conflicts_resolved": 0,
+    "warnings": [],
+    "studies_found": 50,
+    "n_studies": 50,
+    "counts_per_class": {
+      "A2C": 50,
+      "A3C": 50,
+      "A4C": 50,
+      "PSAX Mitral": 50,
+      "PLAX Standard": 50,
+      "A5C": 50
+    },
+    "per_source": {
+      "private_views": 300
+    }
+  },
+  "sha256": "e845fbd6efc584bf81c40be297b4a775c78f56a1a164a2b46c72af4a5a74e476",
+  "n_rows": 300
+}

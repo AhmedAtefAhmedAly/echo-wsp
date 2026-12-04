@@ -1,0 +1,83 @@
+# Copy to configs/eval_sets.yaml and fill in your local dataset paths.
+seed: 20261125
+bootstrap: {n: 1000, seed: 42}
+severity_scale: [Normal, Trace, Mild, Moderate, Severe]
+
+sources:
+  private_views:
+    tags: /path/to/echovision/data/labels/internal_tags.csv
+    index: /path/to/echovision/data/manifests/internal.csv
+  icardio:
+    dir: /path/to/iCardio_csvs
+    files: {as: AS.csv, mr: MR.csv, tr: TR.csv}
+    frames_root: /path/to/echojepa_frames
+    subfolders: [standard_videos, supplement, color_doppler_videos]
+    keep_subfolders: [standard_videos, supplement]
+  camus:
+    split_csv: /path/to/CAMUS_public/camus_split.csv
+  cardiobench:
+    manifest: /path/to/echovision/data/manifests/cardiobench.csv
+    view_rules:
+      segrwma:           {id_suffix: {A2C: A2C, A3C: A3C, A4C: A4C}}
+      hmc_qu:            {id_suffix: {A2C: A2C, A4C: A4C}}
+      camus:             {id_suffix: {2CH: A2C, 4CH: A4C}}
+      echonet_dynamic:   {fixed: A4C}
+      echonet_lvh:       {fixed: PLAX}
+      echonet_pediatric: {path_dir: {A4C: A4C, PSAX: PSAX}}
+
+sets:
+  views_private:
+    kind: same_study_views
+    source: private_views
+    split: TEST
+    extra_equals: Standard
+    min_frames: 33
+    classes: [A2C, A3C, A4C, PSAX Mitral, PLAX Standard]
+    new_class: A5C
+    n_studies: 500
+  views_private_val:
+    kind: same_study_views
+    source: private_views
+    split: VAL
+    extra_equals: Standard
+    min_frames: 33
+    classes: [A2C, A3C, A4C, PSAX Mitral, PLAX Standard]
+    new_class: A5C
+    n_studies: 50
+  views_cardiobench:
+    kind: per_class_cap
+    source: cardiobench
+    split: TEST
+    classes: [A2C, A3C, A4C, PSAX, PLAX]
+    per_class: 150
+    pred_map: {PSAX Mitral: PSAX, PLAX Standard: PLAX}
+  quality_camus:
+    kind: all
+    source: camus
+    classes: [Good, Medium, Poor]
+    binary: {names: [good, bad], positive: [Medium, Poor]}
+  quality_private:
+    kind: all
+    source: icardio
+    valve: tr
+    label_field: quality
+    split: test
+    min_frames: 33
+    binary_only: {names: [good, bad]}
+  severity_as: &severity
+    kind: all
+    source: icardio
+    valve: as
+    label_field: stratification
+    split: test
+    min_frames: 33
+    classes: [Normal, Mild, Moderate, Severe]
+    binary: {names: [below_moderate, moderate_plus], positive: [Moderate, Severe]}
+  severity_mr:
+    <<: *severity
+    valve: mr
+    classes: [Normal, Trace, Mild, Moderate, Severe]
+  severity_tr:
+    <<: *severity
+    valve: tr
+    classes: [Normal, Trace, Mild, Moderate, Severe]

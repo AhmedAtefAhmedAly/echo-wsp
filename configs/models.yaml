@@ -1,0 +1,75 @@
+# Model registry for scripts/export_weights.py. Adding a model = copy its checkpoint under models/<key>/
+# and add one entry here. Nothing in this file is ever written into sandbox/; it goes to answer_key/ only.
+#
+#   checkpoint   checkpoint file, relative to the project root
+#   container    key (dotted path) inside the loaded checkpoint holding the state dict; omit if the file is one
+#   root         only tensors under this name prefix are considered; the prefix is removed before selection
+#   arch, pretraining   ground truth for the answer key
+#   parts        named tensor selections that can be exported (each export gets its own anonymous id):
+#                  include  keep tensors whose name (after root) starts with one of these prefixes; plain string
+#                           prefixes, so end module paths with a dot ("features.1." must not match "features.10")
+#                  exclude  then drop tensors starting with one of these prefixes
+#
+# Parts used so far:
+#   core_layers         the network body between input stem and output: transformer blocks and/or CNN stages
+#                       (with their downsampling layers); no stem/patch/tubelet embedding, absolute position
+#                       tables, class token, final norm or heads. Position tables inside blocks stay (echoprime's
+#                       relative-position tables rel_pos_{h,w,t}).
+#   vision_encoder      the full vision encoder without projection or task heads
+
+models:
+  echoalign:
+    checkpoint: models/echoalign/EchoAlign.pt
+    container: state_dict
+    root: "vision.backbone."
+    arch: TimeSformer ViT-B/16, divided space-time attention, 12 blocks
+    pretraining: multi-level contrastive video-text (structure, video, study)
+    parts:
+      core_layers: {include: ["encoder.layer."]}
+      vision_encoder: {}
+
+  echoprime:
+    checkpoint: models/echoprime/echo_prime_encoder.pt
+    arch: MViT-v2-S video, multiscale pooling attention with relative positions, 16 blocks
+    pretraining: contrastive video-text
+    parts:
+      core_layers: {include: ["blocks."]}
+      vision_encoder: {exclude: ["head."]}
+
+  panecho:
+    checkpoint: models/panecho/panecho.pt
+    container: weights
+    root: "encoder."
+    arch: ConvNeXt-T frame encoder + 4-layer temporal transformer
+    pretraining: supervised multitask (39 echo tasks)
+    parts:
+      core_layers: {include: ["encoder.model.features.1.", "encoder.model.features.2.", "encoder.model.features.3.", "encoder.model.features.4.", "encoder.model.features.5.", "encoder.model.features.6.", "encoder.model.features.7.", "transformer.layers."]}
+      vision_encoder: {include: ["encoder.", "transformer.", "time_encoder."]}
+
+  echoclip:
+    checkpoint: models/echoclip/open_clip_pytorch_model.bin
+    root: "visual."
+    arch: ConvNeXt-B image (frame) encoder
+    pretraining: contrastive image-text (CLIP)
+    parts:
+      core_layers: {include: ["trunk.stages."]}
+      vision_encoder: {include: ["trunk."]}
+
+  echofm:
+    checkpoint: models/echofm/echofm_vitl.pth
+    container: model
+    arch: ViT-L/16 video, spatio-temporal patches, 24 blocks
+    pretraining: masked autoencoding (video MAE + periodic contrastive term)
+    parts:
+      core_layers: {include: ["blocks."]}
+      vision_encoder: {exclude: ["decoder", "mask_token", "prj_norm"]}
+
+  echojepa:
+    checkpoint: models/echojepa/vitl-vmix22m-pt220-c55.pt
+    container: target_encoder
+    root: "module.backbone."
+    arch: ViT-L/16 video, tubelet 2, RoPE, 24 blocks
+    pretraining: latent prediction (V-JEPA 2)
+    parts:
+      core_layers: {include: ["blocks."]}
+      vision_encoder: {}

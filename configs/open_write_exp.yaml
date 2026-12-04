@@ -1,0 +1,23 @@
+# Configuration for one-shot open-architecture weight-space programming experiments.
+# The LLM designs BOTH a PyTorch nn.Module architecture (<= max_params) AND directly programs all of its float32
+# state_dict weights from scratch in a single shot — with no training data, no gradient descent, and no optimization.
+reader: opus
+prompt_version: open_write_v1
+code_block: python
+max_tokens: 32000
+builder_timeout_s: 60
+max_params: 10000000
+max_error_retries: 3   # auto-feed syntax/AST/shape/key validation errors back so typos never kill a run
+max_revisions: 1       # 0 = pure blind one-shot; 1 = save round0 (one-shot) AND allow 1 zero-data inspection revision (round1)
+
+input:
+  t_frames: 16
+  img_size: 224
+
+experiments:
+  open_exp1_views:
+    description: "Echocardiography 5-view classification from B-mode video clips."
+    task_name: views_5
+    heads:
+      views: [A2C, A3C, A4C, PSAX Mitral, PLAX Standard]
+    prompt_hint: "Classify each B-mode echocardiography video clip into one of the 5 standard cardiac views listed below."

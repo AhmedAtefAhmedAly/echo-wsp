@@ -1,0 +1,31 @@
+{
+  "config": {
+    "kind": "pool_val",
+    "of": "quality_private",
+    "per_class": 150,
+    "binary_only": {
+      "names": [
+        "good",
+        "bad"
+      ]
+    }
+  },
+  "seed": 20261125,
+  "report": {
+    "set": "quality_private_loopval",
+    "dropped": {
+      "not_val": 2535
+    },
+    "conflicts_resolved": 0,
+    "warnings": [],
+    "counts_per_class": {
+      "good": 80,
+      "bad": 80
+    },
+    "per_source": {
+      "icardio_tr": 160
+    }
+  },
+  "sha256": "aac5355c2cc409d33cc813d89d429e6b7aab7040eb12738fdbda461c7b7b6007",
+  "n_rows": 160
+}

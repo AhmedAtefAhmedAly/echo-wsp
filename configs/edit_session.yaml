@@ -1,0 +1,35 @@
+# Question 2 rerun: add A5C to a five-view TimeSformer-S written in Exp 1, but with access the blind edit lacked.
+# The blind edit (configs/write_exp.yaml, arm "edit") saw only per-tensor statistics and answered in one code block.
+# Each arm here changes one thing (scripts/run_edit_session.py; scripts/launch_edit_sessions.py submits them all):
+#   weights  may run code on the five-view weights W_small before editing (no builder code)
+#   code     is shown the code that built W_small, but cannot run anything (one reply, like the blind edit)
+#   both     sees the builder code and may run code on W_small
+exp: exp1_views                 # task text and heads come from configs/write_exp.yaml
+prompt_version: edit_session_v1 # prompts/<version>/: system.md, task.md, protocol.yaml
+reader: opus
+replicates: 1                   # sessions per arm x base network (each arm still runs on both bases)
+
+# The two five-view networks the blind edits started from (Design A and Design B in the write-up).
+bases:
+  A: write_runs/exp1_views/independent/views_5_opus_20261125T103644Z_c8752c/round0
+  B: write_runs/exp1_views/independent/views_5_opus_20261125T111114Z_77b48e/round1
+
+arms:
+  weights: {show_builder: false, max_code_runs: 40}
+  code:    {show_builder: true,  max_code_runs: 0}
+  both:    {show_builder: true,  max_code_runs: 40}
+
+budget:
+  max_tokens: 64000             # per reply (configs/run.yaml may set a larger per-reader value)
+  cell_timeout_s: 600           # per code run
+  output_chars: 20000           # code output cut at this many characters
+  edit_timeout_s: 120           # the final edit_weights(W_small) run
+
+score:                          # in the same SLURM job, on the GPU, after the session
+  set: views_private
+  task: multi
+  batch_size: 32
+
+job:                            # same environment as the feedback loops (configs/loop.yaml)
+  python: ${WSP_GPU_PYTHON}
+  extra_path: .cache/pyextra

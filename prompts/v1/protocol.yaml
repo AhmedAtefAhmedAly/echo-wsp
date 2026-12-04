@@ -1,0 +1,12 @@
+# How the harness talks to the model for this prompt version and reads its final answer.
+# Everything here must agree with task.md; the harness knows nothing about the question itself.
+code_block: python            # the model runs code by replying with a ```<code_block> fenced block
+answer:                       # the final answer's machine-read lines
+  choice: pretraining         #   "pretraining: <option>"
+  probabilities: probabilities  # "probabilities: A=<p> B=<p> C=<p> D=<p>"
+  options: [A, B, C, D]
+replies:                      # harness messages to the model; {budget fields} are filled in
+  cut_off: "Your reply was cut off at the length limit. Continue."
+  out_of_runs: "You have used all {max_code_runs} runs. Reply now WITHOUT a code block, with your final answer in the order given in the question."
+  extra_blocks: "[only the first code block was run]"
+  no_output: "(no output)"

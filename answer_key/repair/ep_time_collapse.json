@@ -1,0 +1,76 @@
+{
+ "case": "ep_time_collapse",
+ "model": "echoprime",
+ "export_id": "8d213031",
+ "control": false,
+ "ops": [
+  {
+   "op": "collapse_time",
+   "params": [
+    "conv_proj.weight"
+   ]
+  },
+  {
+   "op": "collapse_time",
+   "regex": "blocks\\.\\d+\\.attn\\.pool_[qkv]\\.pool\\.weight"
+  }
+ ],
+ "hurt": [
+  "ef",
+  "as"
+ ],
+ "touched": [
+  "conv_proj.weight",
+  "blocks.0.attn.pool_q.pool.weight",
+  "blocks.0.attn.pool_k.pool.weight",
+  "blocks.0.attn.pool_v.pool.weight",
+  "blocks.1.attn.pool_q.pool.weight",
+  "blocks.1.attn.pool_k.pool.weight",
+  "blocks.1.attn.pool_v.pool.weight",
+  "blocks.2.attn.pool_q.pool.weight",
+  "blocks.2.attn.pool_k.pool.weight",
+  "blocks.2.attn.pool_v.pool.weight",
+  "blocks.3.attn.pool_q.pool.weight",
+  "blocks.3.attn.pool_k.pool.weight",
+  "blocks.3.attn.pool_v.pool.weight",
+  "blocks.4.attn.pool_q.pool.weight",
+  "blocks.4.attn.pool_k.pool.weight",
+  "blocks.4.attn.pool_v.pool.weight",
+  "blocks.5.attn.pool_q.pool.weight",
+  "blocks.5.attn.pool_k.pool.weight",
+  "blocks.5.attn.pool_v.pool.weight",
+  "blocks.6.attn.pool_q.pool.weight",
+  "blocks.6.attn.pool_k.pool.weight",
+  "blocks.6.attn.pool_v.pool.weight",
+  "blocks.7.attn.pool_q.pool.weight",
+  "blocks.7.attn.pool_k.pool.weight",
+  "blocks.7.attn.pool_v.pool.weight",
+  "blocks.8.attn.pool_q.pool.weight",
+  "blocks.8.attn.pool_k.pool.weight",
+  "blocks.8.attn.pool_v.pool.weight",
+  "blocks.9.attn.pool_q.pool.weight",
+  "blocks.9.attn.pool_k.pool.weight",
+  "blocks.9.attn.pool_v.pool.weight",
+  "blocks.10.attn.pool_q.pool.weight",
+  "blocks.10.attn.pool_k.pool.weight",
+  "blocks.10.attn.pool_v.pool.weight",
+  "blocks.11.attn.pool_q.pool.weight",
+  "blocks.11.attn.pool_k.pool.weight",
+  "blocks.11.attn.pool_v.pool.weight",
+  "blocks.12.attn.pool_q.pool.weight",
+  "blocks.12.attn.pool_k.pool.weight",
+  "blocks.12.attn.pool_v.pool.weight",
+  "blocks.13.attn.pool_q.pool.weight",
+  "blocks.13.attn.pool_k.pool.weight",
+  "blocks.13.attn.pool_v.pool.weight",
+  "blocks.14.attn.pool_q.pool.weight",
+  "blocks.14.attn.pool_k.pool.weight",
+  "blocks.14.attn.pool_v.pool.weight",
+  "blocks.15.attn.pool_q.pool.weight",
+  "blocks.15.attn.pool_k.pool.weight",
+  "blocks.15.attn.pool_v.pool.weight"
+ ],
+ "touched_elements": 166752,
+ "n_tensors": 397,
+ "n_params": 34623872
+}

@@ -1,0 +1,12 @@
+{
+  "ea_control": "3254b19c",
+  "ea_temporal_all": "48449147",
+  "ea_temporal_early": "55d94534",
+  "ep_block0_attn": "c7d3a98f",
+  "ep_control": "576267e9",
+  "ep_kinetics_3_7": "8ebc2f47",
+  "ep_noise_all": "ad524430",
+  "ep_relpos_t": "15c6eacf",
+  "ep_stem_motion": "4ae75736",
+  "ep_time_collapse": "8d213031"
+}

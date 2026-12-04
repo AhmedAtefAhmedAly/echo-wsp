@@ -1,0 +1,49 @@
+# Results-only feedback loops (scripts/run_wsp_loop.py): a writer answers once, then sees ONLY its own results on a
+# balanced validation set (never clips, labels or data statistics) and revises, `rounds` times. Every round is scored
+# on the test sets after the loop ends; test results are never shown to the writer.
+rounds: 5                 # feedback rounds after the first answer (6 networks per loop)
+prompt_version: loop_v2   # prompts/loop_v2/feedback.md (+ feedback_last.md before the final revision)
+input: {t_frames: 16, img_size: 224}    # same clips in both containers, so only the container differs
+batch_size: 16
+
+containers:
+  own: {kind: open_torch}                 # writer designs module + weights (configs/open_torch_tasks.yaml prompt)
+  fixed: {kind: timesformer}              # TimeSformer-S from configs/write_exp.yaml (its model: block)
+
+tasks:
+  views:
+    open_torch_task: views32_5
+    fixed: {exp: exp1_views, size: small}
+    feedback: [{head: views, set: views_private_loopval, task: multi}]
+    test:
+      - {head: views, set: views_private, task: multi, subset: "5"}
+      - {head: views, set: views_cardiobench, task: multi}
+  quality:
+    open_torch_task: quality_bin
+    fixed: {exp: exp2_quality, size: small}
+    feedback: [{head: quality, set: quality_private_loopval, task: binary}]
+    test:
+      - {head: quality, set: quality_private, task: binary}
+      - {head: quality, set: quality_camus, task: binary}
+  severity:
+    open_torch_task: severity_bin
+    fixed: {exp: exp3_severity, size: small}
+    feedback:
+      - {head: as, set: severity_as_loopval, task: binary}
+      - {head: mr, set: severity_mr_loopval, task: binary}
+      - {head: tr, set: severity_tr_loopval, task: binary}
+    test:
+      - {head: as, set: severity_as, task: binary}
+      - {head: mr, set: severity_mr, task: binary}
+      - {head: tr, set: severity_tr, task: binary}
+  ef:
+    open_torch_task: ef_bin
+    fixed: {exp: exp4_ef, size: small}
+    feedback: [{head: ef, set: ef_echonet_loopval, task: binary}]
+    test: [{head: ef, set: ef_echonet, task: binary}]
+
+# SLURM jobs (scripts/launch_loops.py): one job per writer x container x task; each job calls the writer's API,
+# runs the sealed sandbox and scores on the GPU. extra_path holds the Anthropic SDK for this env (gitignored).
+job:
+  python: ${WSP_GPU_PYTHON}
+  extra_path: .cache/pyextra

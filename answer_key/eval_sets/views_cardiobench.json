@@ -1,0 +1,46 @@
+{
+  "config": {
+    "kind": "per_class_cap",
+    "source": "cardiobench",
+    "split": "TEST",
+    "classes": [
+      "A2C",
+      "A3C",
+      "A4C",
+      "PSAX",
+      "PLAX"
+    ],
+    "per_class": 150,
+    "pred_map": {
+      "PSAX Mitral": "PSAX",
+      "PLAX Standard": "PLAX"
+    }
+  },
+  "seed": 20261125,
+  "report": {
+    "set": "views_cardiobench",
+    "dropped": {
+      "wrong_split": 28862,
+      "not_in_classes": 0
+    },
+    "conflicts_resolved": 0,
+    "warnings": [],
+    "counts_per_class": {
+      "A2C": 52,
+      "A3C": 52,
+      "A4C": 52,
+      "PSAX": 52,
+      "PLAX": 52
+    },
+    "per_source": {
+      "segrwma": 69,
+      "echonet_pediatric": 56,
+      "echonet_lvh": 52,
+      "echonet_dynamic": 45,
+      "camus": 29,
+      "hmc_qu": 9
+    }
+  },
+  "sha256": "b53e3885a334ce5d676676002d967e065c060dbe7bbc6407e9da96ab1d6210da",
+  "n_rows": 260
+}

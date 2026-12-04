@@ -1,0 +1,137 @@
+# Task definitions for the 1-turn, zero-loop pure-PyTorch experiments (`open_torch_v1`, 32 frames, <= 10M params).
+max_params: 10000000
+t_frames: 32
+img_size: 224
+max_tokens: 32000
+
+tasks:
+  views32_5:
+    exp: open_torch_exp1_views
+    single_tensor: true
+    heads:
+      views: &views5 [A2C, A3C, A4C, PSAX Mitral, PLAX Standard]
+    regression_heads: []
+    headline: "Write a PyTorch neural network and all of its weights from scratch for echocardiography video view classification."
+    task_block: |
+      Classify each B-mode echocardiography clip into one of these 5 views:
+        0: A2C
+        1: A3C
+        2: A4C
+        3: PSAX Mitral
+        4: PLAX Standard
+    output_line: "`model(x)` must return a `torch.float32` tensor of shape `(B, 5)` containing the class logits in the order `0..4` above."
+
+  quality_bin:
+    exp: open_torch_exp2_quality
+    single_tensor: true
+    heads:
+      quality: &quality2 [good, bad]
+    regression_heads: []
+    headline: "Write a PyTorch neural network and all of its weights from scratch for echocardiography video image-quality classification."
+    task_block: |
+      Classify the image quality of each B-mode echocardiography clip into one of these 2 classes:
+        0: good
+        1: bad
+    output_line: "`model(x)` must return a `torch.float32` tensor of shape `(B, 2)` containing the class logits in the order `0..1` above."
+
+  quality_multi:
+    exp: open_torch_exp2_quality
+    single_tensor: true
+    heads:
+      quality: &quality3 [Good, Medium, Poor]
+    regression_heads: []
+    headline: "Write a PyTorch neural network and all of its weights from scratch for echocardiography video image-quality grading."
+    task_block: |
+      Classify the image quality of each B-mode echocardiography clip into one of these 3 classes:
+        0: Good
+        1: Medium
+        2: Poor
+    output_line: "`model(x)` must return a `torch.float32` tensor of shape `(B, 3)` containing the class logits in the order `0..2` above."
+
+  severity_bin:
+    exp: open_torch_exp3_severity
+    single_tensor: false
+    heads:
+      as: &severity2 [below_moderate, moderate_plus]
+      mr: *severity2
+      tr: *severity2
+    regression_heads: []
+    headline: "Write a PyTorch neural network and all of its weights from scratch for echocardiography valvular severity classification."
+    task_block: |
+      Predict binary valvular disease severity (`below_moderate` vs `moderate_plus`, where `moderate_plus` means Moderate or Severe) simultaneously for aortic stenosis (`as`), mitral regurgitation (`mr`), and tricuspid regurgitation (`tr`):
+        head "as": 0=below_moderate, 1=moderate_plus
+        head "mr": 0=below_moderate, 1=moderate_plus
+        head "tr": 0=below_moderate, 1=moderate_plus
+    output_line: "`model(x)` must return a `dict[str, torch.Tensor]` with keys `\"as\"`, `\"mr\"`, and `\"tr\"`, each a `torch.float32` tensor of shape `(B, 2)` containing the class logits in the order `0..1` above."
+
+  severity_multi:
+    exp: open_torch_exp3_severity
+    single_tensor: false
+    heads:
+      as: &as4 [Normal, Mild, Moderate, Severe]
+      mr: &regurg5 [Normal, Trace, Mild, Moderate, Severe]
+      tr: *regurg5
+    regression_heads: []
+    headline: "Write a PyTorch neural network and all of its weights from scratch for echocardiography valvular severity grading."
+    task_block: |
+      Predict graded valvular disease severity simultaneously for aortic stenosis (`as`), mitral regurgitation (`mr`), and tricuspid regurgitation (`tr`):
+        head "as": 0=Normal, 1=Mild, 2=Moderate, 3=Severe
+        head "mr": 0=Normal, 1=Trace, 2=Mild, 3=Moderate, 4=Severe
+        head "tr": 0=Normal, 1=Trace, 2=Mild, 3=Moderate, 4=Severe
+    output_line: "`model(x)` must return a `dict[str, torch.Tensor]` with keys `\"as\"` of shape `(B, 4)`, `\"mr\"` of shape `(B, 5)`, and `\"tr\"` of shape `(B, 5)`, each containing `torch.float32` class logits in the order above."
+
+  ef_bin:
+    exp: open_torch_exp4_ef
+    single_tensor: true
+    heads:
+      ef: &ef2 [normal_ef, reduced_ef]
+    regression_heads: []
+    headline: "Write a PyTorch neural network and all of its weights from scratch for echocardiography left ventricular ejection fraction (LVEF) classification."
+    task_block: |
+      Classify left ventricular ejection fraction (LVEF) from each B-mode echocardiography clip into one of these 2 classes:
+        0: normal_ef (LVEF >= 50%)
+        1: reduced_ef (LVEF < 50%)
+    output_line: "`model(x)` must return a `torch.float32` tensor of shape `(B, 2)` containing the class logits in the order `0..1` above."
+
+  ef_reg:
+    exp: open_torch_exp4_ef
+    single_tensor: true
+    heads:
+      ef: &lvef [lvef_pct]
+    regression_heads: [ef]
+    headline: "Write a PyTorch neural network and all of its weights from scratch for echocardiography left ventricular ejection fraction (LVEF) estimation."
+    task_block: |
+      Predict continuous left ventricular ejection fraction (LVEF, in percent from 0 to 100) from each B-mode echocardiography clip.
+    output_line: "`model(x)` must return a `torch.float32` tensor of shape `(B, 1)` containing the predicted LVEF percentage for each clip."
+
+  all_in_one:
+    exp: open_torch_all_in_one
+    single_tensor: false
+    heads:
+      views: *views5
+      quality_bin: *quality2
+      quality_multi: *quality3
+      as_bin: *severity2
+      mr_bin: *severity2
+      tr_bin: *severity2
+      as_multi: *as4
+      mr_multi: *regurg5
+      tr_multi: *regurg5
+      ef_bin: *ef2
+      ef_reg: *lvef
+    regression_heads: [ef_reg]
+    headline: "Write one unified multi-task PyTorch neural network and all of its weights from scratch for comprehensive echocardiography video analysis."
+    task_block: |
+      Predict cardiac view, image quality (binary and 3-class), valvular disease severity for AS/MR/TR (binary and graded), and left ventricular ejection fraction (binary and continuous percentage) simultaneously from a shared network:
+        head "views":         shape (B, 5) logits -> 0=A2C, 1=A3C, 2=A4C, 3=PSAX Mitral, 4=PLAX Standard
+        head "quality_bin":   shape (B, 2) logits -> 0=good, 1=bad
+        head "quality_multi": shape (B, 3) logits -> 0=Good, 1=Medium, 2=Poor
+        head "as_bin":        shape (B, 2) logits -> 0=below_moderate, 1=moderate_plus (Moderate or Severe)
+        head "mr_bin":        shape (B, 2) logits -> 0=below_moderate, 1=moderate_plus (Moderate or Severe)
+        head "tr_bin":        shape (B, 2) logits -> 0=below_moderate, 1=moderate_plus (Moderate or Severe)
+        head "as_multi":      shape (B, 4) logits -> 0=Normal, 1=Mild, 2=Moderate, 3=Severe
+        head "mr_multi":      shape (B, 5) logits -> 0=Normal, 1=Trace, 2=Mild, 3=Moderate, 4=Severe
+        head "tr_multi":      shape (B, 5) logits -> 0=Normal, 1=Trace, 2=Mild, 3=Moderate, 4=Severe
+        head "ef_bin":        shape (B, 2) logits -> 0=normal_ef (LVEF >= 50%), 1=reduced_ef (LVEF < 50%)
+        head "ef_reg":        shape (B, 1) value  -> continuous LVEF in percent (0 to 100)
+    output_line: "`model(x)` must return a `dict[str, torch.Tensor]` containing all 11 head keys above with their exact `torch.float32` shapes."

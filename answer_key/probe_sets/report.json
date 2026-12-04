@@ -1,0 +1,125 @@
+{
+  "views_private": {
+    "test": 3000,
+    "train": {
+      "A4C": 2000,
+      "A3C": 2000,
+      "PSAX Mitral": 2000,
+      "PLAX Standard": 2000,
+      "A5C": 2000,
+      "A2C": 2000
+    },
+    "val": {
+      "PSAX Mitral": 500,
+      "A2C": 500,
+      "A4C": 500,
+      "A3C": 500,
+      "A5C": 500,
+      "PLAX Standard": 500
+    }
+  },
+  "quality_private": {
+    "test": 1867,
+    "train": {
+      "good": 2000,
+      "bad": 535
+    },
+    "val": {
+      "good": 500,
+      "bad": 80
+    }
+  },
+  "severity_as": {
+    "test": 769,
+    "train": {
+      "Normal": 2000,
+      "Mild": 944,
+      "Moderate": 845,
+      "Severe": 433
+    },
+    "val": {
+      "Normal": 500,
+      "Moderate": 47,
+      "Mild": 19,
+      "Severe": 7
+    }
+  },
+  "severity_mr": {
+    "test": 685,
+    "train": {
+      "Moderate": 2000,
+      "Trace": 2000,
+      "Normal": 2000,
+      "Mild": 2000,
+      "Severe": 411
+    },
+    "val": {
+      "Trace": 500,
+      "Mild": 500,
+      "Normal": 500,
+      "Moderate": 275,
+      "Severe": 58
+    }
+  },
+  "severity_tr": {
+    "test": 1887,
+    "train": {
+      "Normal": 2000,
+      "Mild": 2000,
+      "Trace": 2000,
+      "Moderate": 399,
+      "Severe": 63
+    },
+    "val": {
+      "Mild": 500,
+      "Normal": 500,
+      "Moderate": 42,
+      "Trace": 11,
+      "Severe": 7
+    }
+  },
+  "embed_private": {
+    "clips": 43095,
+    "studies": 25507
+  },
+  "views_cardiobench": {
+    "test": 260,
+    "train": {
+      "A4C": 2000,
+      "PLAX": 2000,
+      "PSAX": 2000,
+      "A2C": 578,
+      "A3C": 76
+    },
+    "val": {
+      "A4C": 500,
+      "PLAX": 500,
+      "PSAX": 463,
+      "A2C": 116,
+      "A3C": 47
+    }
+  },
+  "quality_camus": {
+    "test": 1000,
+    "cross_fit_folds": 5
+  },
+  "embed_public": {
+    "clips": 9540,
+    "studies": 8412
+  },
+  "ef_echonet": {
+    "test": 1277,
+    "train": {
+      "normal_ef": 2000,
+      "reduced_ef": 1672
+    },
+    "val": {
+      "normal_ef": 500,
+      "reduced_ef": 289
+    }
+  },
+  "embed_echonet": {
+    "clips": 5738,
+    "studies": 5738
+  }
+}

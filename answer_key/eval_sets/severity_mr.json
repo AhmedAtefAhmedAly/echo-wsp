@@ -1,0 +1,53 @@
+{
+  "config": {
+    "kind": "all",
+    "source": "icardio",
+    "valve": "mr",
+    "label_field": "stratification",
+    "split": "test",
+    "min_frames": 33,
+    "classes": [
+      "Normal",
+      "Trace",
+      "Mild",
+      "Moderate",
+      "Severe"
+    ],
+    "binary": {
+      "names": [
+        "below_moderate",
+        "moderate_plus"
+      ],
+      "positive": [
+        "Moderate",
+        "Severe"
+      ]
+    }
+  },
+  "seed": 20261125,
+  "report": {
+    "set": "severity_mr",
+    "dropped": {
+      "wrong_split": 52570,
+      "missing_file": 2,
+      "color_doppler": 0,
+      "too_few_frames": 1005,
+      "empty_label": 0,
+      "not_in_classes": 0
+    },
+    "conflicts_resolved": 0,
+    "warnings": [],
+    "counts_per_class": {
+      "Moderate": 190,
+      "Trace": 181,
+      "Normal": 159,
+      "Mild": 102,
+      "Severe": 53
+    },
+    "per_source": {
+      "icardio_mr": 685
+    }
+  },
+  "sha256": "a716eb8e0724b881b3ecd86f2da86c46f428565919ec010c218fb261b838ff12",
+  "n_rows": 685
+}

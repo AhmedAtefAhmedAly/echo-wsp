@@ -1,0 +1,25 @@
+{
+ "case": "ep_stem_motion",
+ "model": "echoprime",
+ "export_id": "4ae75736",
+ "control": false,
+ "ops": [
+  {
+   "op": "time_split",
+   "params": [
+    "conv_proj.weight"
+   ],
+   "dc": 1,
+   "motion": 0.6
+  }
+ ],
+ "hurt": [
+  "ef"
+ ],
+ "touched": [
+  "conv_proj.weight"
+ ],
+ "touched_elements": 42336,
+ "n_tensors": 397,
+ "n_params": 34623872
+}

@@ -1,0 +1,35 @@
+{
+  "config": {
+    "kind": "pool_val",
+    "of": "views_private",
+    "per_class": 60,
+    "classes": [
+      "A2C",
+      "A3C",
+      "A4C",
+      "PSAX Mitral",
+      "PLAX Standard"
+    ]
+  },
+  "seed": 20261125,
+  "report": {
+    "set": "views_private_loopval",
+    "dropped": {
+      "not_val": 12000
+    },
+    "conflicts_resolved": 0,
+    "warnings": [],
+    "counts_per_class": {
+      "A2C": 60,
+      "A3C": 60,
+      "A4C": 60,
+      "PSAX Mitral": 60,
+      "PLAX Standard": 60
+    },
+    "per_source": {
+      "private_views": 300
+    }
+  },
+  "sha256": "5a4fd039ce973f4c3bad44a1c0b5360f1c049de31cd410d1814259958f14d3ad",
+  "n_rows": 300
+}

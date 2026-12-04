@@ -1,0 +1,7 @@
+# Hand-written open_torch network (model.py: build_model + set_weights), no training data. Materialise with:
+#   python scripts/write_handwritten.py --name opus55_geometry
+format: open_torch
+reader: opus55geom              # author tag used in result names
+task_name: all_in_one           # scored under the all_in_one bindings of scripts/eval_torch_suite.py
+heads_from: all_in_one          # class lists come from this task of configs/open_torch_tasks.yaml
+heads: [views, as_bin, mr_bin, tr_bin, as_multi, mr_multi, tr_multi]

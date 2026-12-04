@@ -1,0 +1,31 @@
+{
+  "config": {
+    "kind": "pool_val",
+    "of": "severity_as",
+    "per_class": 100,
+    "binary_only": {
+      "names": [
+        "below_moderate",
+        "moderate_plus"
+      ]
+    }
+  },
+  "seed": 20261125,
+  "report": {
+    "set": "severity_as_loopval",
+    "dropped": {
+      "not_val": 4222
+    },
+    "conflicts_resolved": 0,
+    "warnings": [],
+    "counts_per_class": {
+      "below_moderate": 54,
+      "moderate_plus": 54
+    },
+    "per_source": {
+      "icardio_as": 108
+    }
+  },
+  "sha256": "ab1761883a37256674091ff9ccbc8bfe10e1e0d699baaf6b5b35dd42d99cf639",
+  "n_rows": 108
+}

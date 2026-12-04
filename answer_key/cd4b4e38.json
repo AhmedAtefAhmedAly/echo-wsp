@@ -1,0 +1,2026 @@
+{
+  "id": "cd4b4e38",
+  "model": "echoalign",
+  "part": "core_layers",
+  "checkpoint": "models/echoalign/EchoAlign.pt",
+  "container": "state_dict",
+  "root": "vision.backbone.",
+  "arch": "TimeSformer ViT-B/16, divided space-time attention, 12 blocks",
+  "pretraining": "multi-level contrastive video-text (structure, video, study)",
+  "selection": {
+    "include": [
+      "encoder.layer."
+    ]
+  },
+  "decimals": 3,
+  "keep_names": false,
+  "n_tensors": 240,
+  "n_numbers": 120508416,
+  "weights_txt_sha256": "e9297191573d1d99757a70e1dccc1f5a262d66e0f1a6515dc3b9841797b74895",
+  "tensors": [
+    {
+      "export": "T000",
+      "original": "encoder.layer.0.attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T001",
+      "original": "encoder.layer.0.attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T002",
+      "original": "encoder.layer.0.intermediate.dense.weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T003",
+      "original": "encoder.layer.0.output.dense.weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T004",
+      "original": "encoder.layer.0.temporal_attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T005",
+      "original": "encoder.layer.0.temporal_attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T006",
+      "original": "encoder.layer.0.temporal_dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T007",
+      "original": "encoder.layer.1.attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T008",
+      "original": "encoder.layer.1.attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T009",
+      "original": "encoder.layer.1.intermediate.dense.weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T010",
+      "original": "encoder.layer.1.output.dense.weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T011",
+      "original": "encoder.layer.1.temporal_attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T012",
+      "original": "encoder.layer.1.temporal_attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T013",
+      "original": "encoder.layer.1.temporal_dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T014",
+      "original": "encoder.layer.2.attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T015",
+      "original": "encoder.layer.2.attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T016",
+      "original": "encoder.layer.2.intermediate.dense.weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T017",
+      "original": "encoder.layer.2.output.dense.weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T018",
+      "original": "encoder.layer.2.temporal_attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T019",
+      "original": "encoder.layer.2.temporal_attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T020",
+      "original": "encoder.layer.2.temporal_dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T021",
+      "original": "encoder.layer.3.attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T022",
+      "original": "encoder.layer.3.attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T023",
+      "original": "encoder.layer.3.intermediate.dense.weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T024",
+      "original": "encoder.layer.3.output.dense.weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T025",
+      "original": "encoder.layer.3.temporal_attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T026",
+      "original": "encoder.layer.3.temporal_attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T027",
+      "original": "encoder.layer.3.temporal_dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T028",
+      "original": "encoder.layer.4.attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T029",
+      "original": "encoder.layer.4.attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T030",
+      "original": "encoder.layer.4.intermediate.dense.weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T031",
+      "original": "encoder.layer.4.output.dense.weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T032",
+      "original": "encoder.layer.4.temporal_attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T033",
+      "original": "encoder.layer.4.temporal_attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T034",
+      "original": "encoder.layer.4.temporal_dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T035",
+      "original": "encoder.layer.5.attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T036",
+      "original": "encoder.layer.5.attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T037",
+      "original": "encoder.layer.5.intermediate.dense.weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T038",
+      "original": "encoder.layer.5.output.dense.weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T039",
+      "original": "encoder.layer.5.temporal_attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T040",
+      "original": "encoder.layer.5.temporal_attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T041",
+      "original": "encoder.layer.5.temporal_dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T042",
+      "original": "encoder.layer.6.attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T043",
+      "original": "encoder.layer.6.attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T044",
+      "original": "encoder.layer.6.intermediate.dense.weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T045",
+      "original": "encoder.layer.6.output.dense.weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T046",
+      "original": "encoder.layer.6.temporal_attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T047",
+      "original": "encoder.layer.6.temporal_attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T048",
+      "original": "encoder.layer.6.temporal_dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T049",
+      "original": "encoder.layer.7.attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T050",
+      "original": "encoder.layer.7.attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T051",
+      "original": "encoder.layer.7.intermediate.dense.weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T052",
+      "original": "encoder.layer.7.output.dense.weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T053",
+      "original": "encoder.layer.7.temporal_attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T054",
+      "original": "encoder.layer.7.temporal_attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T055",
+      "original": "encoder.layer.7.temporal_dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T056",
+      "original": "encoder.layer.8.attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T057",
+      "original": "encoder.layer.8.attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T058",
+      "original": "encoder.layer.8.intermediate.dense.weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T059",
+      "original": "encoder.layer.8.output.dense.weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T060",
+      "original": "encoder.layer.8.temporal_attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T061",
+      "original": "encoder.layer.8.temporal_attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T062",
+      "original": "encoder.layer.8.temporal_dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T063",
+      "original": "encoder.layer.9.attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T064",
+      "original": "encoder.layer.9.attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T065",
+      "original": "encoder.layer.9.intermediate.dense.weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T066",
+      "original": "encoder.layer.9.output.dense.weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T067",
+      "original": "encoder.layer.9.temporal_attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T068",
+      "original": "encoder.layer.9.temporal_attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T069",
+      "original": "encoder.layer.9.temporal_dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T070",
+      "original": "encoder.layer.10.attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T071",
+      "original": "encoder.layer.10.attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T072",
+      "original": "encoder.layer.10.intermediate.dense.weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T073",
+      "original": "encoder.layer.10.output.dense.weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T074",
+      "original": "encoder.layer.10.temporal_attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T075",
+      "original": "encoder.layer.10.temporal_attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T076",
+      "original": "encoder.layer.10.temporal_dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T077",
+      "original": "encoder.layer.11.attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T078",
+      "original": "encoder.layer.11.attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T079",
+      "original": "encoder.layer.11.intermediate.dense.weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T080",
+      "original": "encoder.layer.11.output.dense.weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T081",
+      "original": "encoder.layer.11.temporal_attention.attention.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T082",
+      "original": "encoder.layer.11.temporal_attention.output.dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T083",
+      "original": "encoder.layer.11.temporal_dense.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T084",
+      "original": "encoder.layer.0.attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T085",
+      "original": "encoder.layer.0.attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T086",
+      "original": "encoder.layer.0.intermediate.dense.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T087",
+      "original": "encoder.layer.0.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T088",
+      "original": "encoder.layer.0.layernorm_before.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T089",
+      "original": "encoder.layer.0.layernorm_before.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T090",
+      "original": "encoder.layer.0.layernorm_after.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T091",
+      "original": "encoder.layer.0.layernorm_after.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T092",
+      "original": "encoder.layer.0.temporal_layernorm.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T093",
+      "original": "encoder.layer.0.temporal_layernorm.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T094",
+      "original": "encoder.layer.0.temporal_attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T095",
+      "original": "encoder.layer.0.temporal_attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T096",
+      "original": "encoder.layer.0.temporal_dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T097",
+      "original": "encoder.layer.1.attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T098",
+      "original": "encoder.layer.1.attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T099",
+      "original": "encoder.layer.1.intermediate.dense.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T100",
+      "original": "encoder.layer.1.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T101",
+      "original": "encoder.layer.1.layernorm_before.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T102",
+      "original": "encoder.layer.1.layernorm_before.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T103",
+      "original": "encoder.layer.1.layernorm_after.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T104",
+      "original": "encoder.layer.1.layernorm_after.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T105",
+      "original": "encoder.layer.1.temporal_layernorm.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T106",
+      "original": "encoder.layer.1.temporal_layernorm.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T107",
+      "original": "encoder.layer.1.temporal_attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T108",
+      "original": "encoder.layer.1.temporal_attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T109",
+      "original": "encoder.layer.1.temporal_dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T110",
+      "original": "encoder.layer.2.attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T111",
+      "original": "encoder.layer.2.attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T112",
+      "original": "encoder.layer.2.intermediate.dense.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T113",
+      "original": "encoder.layer.2.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T114",
+      "original": "encoder.layer.2.layernorm_before.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T115",
+      "original": "encoder.layer.2.layernorm_before.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T116",
+      "original": "encoder.layer.2.layernorm_after.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T117",
+      "original": "encoder.layer.2.layernorm_after.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T118",
+      "original": "encoder.layer.2.temporal_layernorm.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T119",
+      "original": "encoder.layer.2.temporal_layernorm.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T120",
+      "original": "encoder.layer.2.temporal_attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T121",
+      "original": "encoder.layer.2.temporal_attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T122",
+      "original": "encoder.layer.2.temporal_dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T123",
+      "original": "encoder.layer.3.attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T124",
+      "original": "encoder.layer.3.attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T125",
+      "original": "encoder.layer.3.intermediate.dense.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T126",
+      "original": "encoder.layer.3.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T127",
+      "original": "encoder.layer.3.layernorm_before.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T128",
+      "original": "encoder.layer.3.layernorm_before.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T129",
+      "original": "encoder.layer.3.layernorm_after.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T130",
+      "original": "encoder.layer.3.layernorm_after.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T131",
+      "original": "encoder.layer.3.temporal_layernorm.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T132",
+      "original": "encoder.layer.3.temporal_layernorm.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T133",
+      "original": "encoder.layer.3.temporal_attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T134",
+      "original": "encoder.layer.3.temporal_attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T135",
+      "original": "encoder.layer.3.temporal_dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T136",
+      "original": "encoder.layer.4.attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T137",
+      "original": "encoder.layer.4.attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T138",
+      "original": "encoder.layer.4.intermediate.dense.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T139",
+      "original": "encoder.layer.4.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T140",
+      "original": "encoder.layer.4.layernorm_before.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T141",
+      "original": "encoder.layer.4.layernorm_before.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T142",
+      "original": "encoder.layer.4.layernorm_after.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T143",
+      "original": "encoder.layer.4.layernorm_after.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T144",
+      "original": "encoder.layer.4.temporal_layernorm.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T145",
+      "original": "encoder.layer.4.temporal_layernorm.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T146",
+      "original": "encoder.layer.4.temporal_attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T147",
+      "original": "encoder.layer.4.temporal_attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T148",
+      "original": "encoder.layer.4.temporal_dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T149",
+      "original": "encoder.layer.5.attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T150",
+      "original": "encoder.layer.5.attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T151",
+      "original": "encoder.layer.5.intermediate.dense.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T152",
+      "original": "encoder.layer.5.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T153",
+      "original": "encoder.layer.5.layernorm_before.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T154",
+      "original": "encoder.layer.5.layernorm_before.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T155",
+      "original": "encoder.layer.5.layernorm_after.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T156",
+      "original": "encoder.layer.5.layernorm_after.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T157",
+      "original": "encoder.layer.5.temporal_layernorm.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T158",
+      "original": "encoder.layer.5.temporal_layernorm.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T159",
+      "original": "encoder.layer.5.temporal_attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T160",
+      "original": "encoder.layer.5.temporal_attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T161",
+      "original": "encoder.layer.5.temporal_dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T162",
+      "original": "encoder.layer.6.attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T163",
+      "original": "encoder.layer.6.attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T164",
+      "original": "encoder.layer.6.intermediate.dense.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T165",
+      "original": "encoder.layer.6.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T166",
+      "original": "encoder.layer.6.layernorm_before.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T167",
+      "original": "encoder.layer.6.layernorm_before.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T168",
+      "original": "encoder.layer.6.layernorm_after.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T169",
+      "original": "encoder.layer.6.layernorm_after.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T170",
+      "original": "encoder.layer.6.temporal_layernorm.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T171",
+      "original": "encoder.layer.6.temporal_layernorm.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T172",
+      "original": "encoder.layer.6.temporal_attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T173",
+      "original": "encoder.layer.6.temporal_attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T174",
+      "original": "encoder.layer.6.temporal_dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T175",
+      "original": "encoder.layer.7.attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T176",
+      "original": "encoder.layer.7.attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T177",
+      "original": "encoder.layer.7.intermediate.dense.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T178",
+      "original": "encoder.layer.7.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T179",
+      "original": "encoder.layer.7.layernorm_before.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T180",
+      "original": "encoder.layer.7.layernorm_before.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T181",
+      "original": "encoder.layer.7.layernorm_after.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T182",
+      "original": "encoder.layer.7.layernorm_after.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T183",
+      "original": "encoder.layer.7.temporal_layernorm.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T184",
+      "original": "encoder.layer.7.temporal_layernorm.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T185",
+      "original": "encoder.layer.7.temporal_attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T186",
+      "original": "encoder.layer.7.temporal_attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T187",
+      "original": "encoder.layer.7.temporal_dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T188",
+      "original": "encoder.layer.8.attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T189",
+      "original": "encoder.layer.8.attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T190",
+      "original": "encoder.layer.8.intermediate.dense.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T191",
+      "original": "encoder.layer.8.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T192",
+      "original": "encoder.layer.8.layernorm_before.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T193",
+      "original": "encoder.layer.8.layernorm_before.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T194",
+      "original": "encoder.layer.8.layernorm_after.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T195",
+      "original": "encoder.layer.8.layernorm_after.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T196",
+      "original": "encoder.layer.8.temporal_layernorm.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T197",
+      "original": "encoder.layer.8.temporal_layernorm.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T198",
+      "original": "encoder.layer.8.temporal_attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T199",
+      "original": "encoder.layer.8.temporal_attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T200",
+      "original": "encoder.layer.8.temporal_dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T201",
+      "original": "encoder.layer.9.attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T202",
+      "original": "encoder.layer.9.attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T203",
+      "original": "encoder.layer.9.intermediate.dense.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T204",
+      "original": "encoder.layer.9.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T205",
+      "original": "encoder.layer.9.layernorm_before.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T206",
+      "original": "encoder.layer.9.layernorm_before.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T207",
+      "original": "encoder.layer.9.layernorm_after.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T208",
+      "original": "encoder.layer.9.layernorm_after.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T209",
+      "original": "encoder.layer.9.temporal_layernorm.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T210",
+      "original": "encoder.layer.9.temporal_layernorm.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T211",
+      "original": "encoder.layer.9.temporal_attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T212",
+      "original": "encoder.layer.9.temporal_attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T213",
+      "original": "encoder.layer.9.temporal_dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T214",
+      "original": "encoder.layer.10.attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T215",
+      "original": "encoder.layer.10.attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T216",
+      "original": "encoder.layer.10.intermediate.dense.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T217",
+      "original": "encoder.layer.10.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T218",
+      "original": "encoder.layer.10.layernorm_before.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T219",
+      "original": "encoder.layer.10.layernorm_before.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T220",
+      "original": "encoder.layer.10.layernorm_after.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T221",
+      "original": "encoder.layer.10.layernorm_after.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T222",
+      "original": "encoder.layer.10.temporal_layernorm.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T223",
+      "original": "encoder.layer.10.temporal_layernorm.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T224",
+      "original": "encoder.layer.10.temporal_attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T225",
+      "original": "encoder.layer.10.temporal_attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T226",
+      "original": "encoder.layer.10.temporal_dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T227",
+      "original": "encoder.layer.11.attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T228",
+      "original": "encoder.layer.11.attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T229",
+      "original": "encoder.layer.11.intermediate.dense.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T230",
+      "original": "encoder.layer.11.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T231",
+      "original": "encoder.layer.11.layernorm_before.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T232",
+      "original": "encoder.layer.11.layernorm_before.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T233",
+      "original": "encoder.layer.11.layernorm_after.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T234",
+      "original": "encoder.layer.11.layernorm_after.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T235",
+      "original": "encoder.layer.11.temporal_layernorm.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T236",
+      "original": "encoder.layer.11.temporal_layernorm.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T237",
+      "original": "encoder.layer.11.temporal_attention.attention.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T238",
+      "original": "encoder.layer.11.temporal_attention.output.dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T239",
+      "original": "encoder.layer.11.temporal_dense.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    }
+  ]
+}

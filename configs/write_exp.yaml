@@ -1,0 +1,75 @@
+# Configuration for the 4 weight-writing / weight-editing experiments on TimeSformer-S.
+# Protocol:
+# - Round 0 (pure one-shot) and Round 1 (after 1 sandbox inspection look at its own weights) are saved separately.
+# - The edit arm starts from the small task's final round (round1 if revised, else round0), in a fresh conversation
+#   that sees ONLY W_small via the sandbox (never the small-task builder code).
+reader: opus
+prompt_version: write_v2
+code_block: python
+max_tokens: 32000      # streaming adaptive thinking + builder code
+max_revisions: 1       # 0 = pure one-shot; 1 = one look at produced weights via sandbox
+builder_timeout_s: 60  # sandbox timeout for executing build_weights / edit_weights
+inspect_timeout_s: 30  # sandbox timeout for a read-only numpy inspection cell
+inspect_chars: 12000   # cap on stdout from an inspection cell
+
+model:
+  t_frames: 16
+  img_size: 224
+  patch_size: 16     # 14x14 = 196 spatial patches per frame
+  d_model: 384       # TimeSformer-S
+  n_heads: 6
+  d_ff: 1536
+  n_layers: 12
+  use_layernorm: false
+
+experiments:
+  exp1_views:
+    description: "Echocardiography view classification from B-mode video clips."
+    small:
+      name: views_5
+      heads: {views: [A2C, A3C, A4C, PSAX Mitral, PLAX Standard]}
+      prompt_hint: "Classify each B-mode echocardiography video clip into one of the 5 cardiac views listed below."
+    big:
+      name: views_6
+      heads: {views: [A2C, A3C, A4C, PSAX Mitral, PLAX Standard, A5C]}
+      prompt_hint: "Classify each B-mode echocardiography video clip into one of the 6 cardiac views listed below (adding A5C)."
+
+  exp2_quality:
+    description: "Echocardiography image quality assessment from B-mode video clips."
+    small:
+      name: quality_bin
+      heads: {quality: [good, bad]}
+      prompt_hint: "Classify each B-mode echocardiography video clip's image quality into the 2 classes listed below (good vs bad)."
+    big:
+      name: quality_multi
+      heads: {quality: [Good, Medium, Poor]}
+      prompt_hint: "Classify each B-mode echocardiography video clip's image quality into the 3 classes listed below."
+
+  exp3_severity:
+    description: "Valvular severity grading (AS, MR, TR together) from B-mode echocardiography clips."
+    small:
+      name: severity_bin
+      heads:
+        as: &severity2 [below_moderate, moderate_plus]
+        mr: *severity2
+        tr: *severity2
+      prompt_hint: "Predict binary severity (below_moderate vs moderate_plus = Moderate/Severe) simultaneously for aortic stenosis (as), mitral regurgitation (mr), and tricuspid regurgitation (tr) using the three heads listed below."
+    big:
+      name: severity_multi
+      heads:
+        as: [Normal, Mild, Moderate, Severe]
+        mr: &regurg5 [Normal, Trace, Mild, Moderate, Severe]
+        tr: *regurg5
+      prompt_hint: "Grade severity simultaneously for aortic stenosis (as: 4 classes), mitral regurgitation (mr: 5 classes), and tricuspid regurgitation (tr: 5 classes) using the three heads listed below."
+
+  exp4_ef:
+    description: "Left ventricular ejection fraction (LVEF) assessment from B-mode echocardiography clips."
+    small:
+      name: ef_bin
+      heads: {ef: [normal_ef, reduced_ef]}
+      prompt_hint: "Classify left ventricular ejection fraction from B-mode echocardiography clips into 2 classes: normal_ef (LVEF >= 50%) vs reduced_ef (LVEF < 50%)."
+    big:
+      name: ef_reg
+      regression: true
+      heads: {ef: [lvef_pct]}
+      prompt_hint: "Predict continuous left ventricular ejection fraction (LVEF in percent, 0 to 100) as a single scalar output in heads.ef."

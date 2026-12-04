@@ -1,0 +1,28 @@
+{
+ "case": "ep_relpos_t",
+ "model": "echoprime",
+ "export_id": "15c6eacf",
+ "control": false,
+ "ops": [
+  {
+   "op": "zero",
+   "regex": "blocks\\.[0-7]\\.attn\\.rel_pos_t"
+  }
+ ],
+ "hurt": [
+  "ef"
+ ],
+ "touched": [
+  "blocks.0.attn.rel_pos_t",
+  "blocks.1.attn.rel_pos_t",
+  "blocks.2.attn.rel_pos_t",
+  "blocks.3.attn.rel_pos_t",
+  "blocks.4.attn.rel_pos_t",
+  "blocks.5.attn.rel_pos_t",
+  "blocks.6.attn.rel_pos_t",
+  "blocks.7.attn.rel_pos_t"
+ ],
+ "touched_elements": 11520,
+ "n_tensors": 397,
+ "n_params": 34623872
+}

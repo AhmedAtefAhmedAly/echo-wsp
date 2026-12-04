@@ -1,0 +1,9 @@
+# How wsp.harness.converse talks to the model for this prompt version. Everything here must agree with task.md.
+code_block: python            # a ```python block is run in a fresh sandbox process and its output is the reply
+final_block: edit             # the first reply with an ```edit block ends the session; that block is the edit
+replies:                      # harness messages to the model; {budget fields} are filled in
+  cut_off: "Your reply was cut off at the length limit. Continue."
+  out_of_runs: "No more code runs. Reply now with your edit in an ```edit block."
+  no_block: "Reply with a ```python block to run code, or end the session with your edit in an ```edit block."
+  extra_blocks: "[only the first code block was run]"
+  no_output: "(no output)"

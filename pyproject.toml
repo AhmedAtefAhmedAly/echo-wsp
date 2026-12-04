@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "echo-wsp"
+version = "0.1.0"
+description = "Weight space programming for echocardiography: frontier models that read, repair and write network weights"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["anthropic", "imageio-ffmpeg", "numpy", "pandas", "pyyaml", "scikit-learn", "scipy", "torch"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+blog = ["markdown-it-py"]
+openai = ["openai"]                       # the GPT readers
+camus = ["nibabel"]                       # CAMUS image-quality clips (NIfTI)
+figures = ["matplotlib", "Pillow"]        # weight-analysis and template figures
+
+[tool.setuptools.packages.find]
+include = ["wsp*"]       # every package under wsp/, so a new subpackage needs no listing here
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--basetemp=.cache/pytest"
+markers = ["sandbox: needs apptainer and the frozen sandbox image"]

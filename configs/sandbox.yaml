@@ -1,0 +1,25 @@
+# The frozen sandbox. The harness refuses to run if container/sandbox.sif does not have this sha256.
+# Built once by scripts/build_sandbox.sh from container/sandbox.def (python:3.14-alpine, numpy 2.5.5, scipy 1.18.1).
+image_sha256: 07953d3d6df4083edc5500d98f494c8909687b32f5366429c609f5b5178d2866
+
+# How every run starts the container. Each flag closes a leak found in testing (2026-11-25);
+# tests/test_sandbox.py re-checks them (pytest -m sandbox):
+#   --contain --no-home --no-mount home,tmp,cwd   no host home, /tmp or working directory
+#   --no-mount sys                                /sys/block/loopN/loop/backing_file would show the data image's host path
+#   --cleanenv + env -i                           APPTAINER_BIND / *_proxy carried host paths and the cluster proxy
+#   --pid --ipc                                   /proc showed host processes and their command lines
+#   --net --network none                          no network
+#   --hostname sandbox                            the host name (found by tests/test_sandbox.py)
+#   --writable-tmpfs                              /work lives in memory: no host path in the mount table
+# The run's export folder is packed into a SquashFS image and mounted at /data (image-src=/), because a plain
+# bind mount shows its NFS source path in /proc/self/mountinfo.
+apptainer_flags: [--contain, --no-home, --cleanenv, --pid, --ipc, --net, --network, none, --hostname, sandbox,
+                  --no-mount, "home,tmp,cwd,sys", --writable-tmpfs]
+data_mount: /data                # code builds paths from this (wsp.sandbox.data_file), never hardcodes them
+work_dir: /work
+memory_limit_mb: 32768           # address-space cap (ulimit -v) for the model's code: a runaway array fails with
+                                 # MemoryError inside the sandbox instead of exhausting the host
+# The complete environment of the model's code. This is the only place it is set: `env -i` drops everything
+# else, including the %environment section of container/sandbox.def.
+env: {PATH: /usr/local/bin:/usr/bin:/bin, HOME: /work, PYTHONDONTWRITEBYTECODE: "1",
+      OMP_NUM_THREADS: "4", OPENBLAS_NUM_THREADS: "4", MKL_NUM_THREADS: "4"}

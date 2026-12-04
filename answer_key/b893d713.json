@@ -1,0 +1,3447 @@
+{
+  "id": "b893d713",
+  "model": "echoprime",
+  "part": "core_layers",
+  "checkpoint": "models/echoprime/echo_prime_encoder.pt",
+  "arch": "MViT-v2-S video, multiscale pooling attention with relative positions, 16 blocks",
+  "pretraining": "contrastive video-text",
+  "selection": {
+    "include": [
+      "blocks."
+    ]
+  },
+  "decimals": 3,
+  "keep_names": false,
+  "n_tensors": 390,
+  "n_numbers": 34186080,
+  "weights_txt_sha256": "6f01e137f5319ff967d7efb46d97a0ed13dfa2e2be8719cee9f8861a15b9a068",
+  "tensors": [
+    {
+      "export": "T000",
+      "original": "blocks.0.norm1.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T001",
+      "original": "blocks.0.norm1.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T002",
+      "original": "blocks.0.norm2.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T003",
+      "original": "blocks.0.norm2.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T004",
+      "original": "blocks.0.attn.rel_pos_h",
+      "shape": [
+        111,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T005",
+      "original": "blocks.0.attn.rel_pos_w",
+      "shape": [
+        111,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T006",
+      "original": "blocks.0.attn.rel_pos_t",
+      "shape": [
+        15,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T007",
+      "original": "blocks.0.attn.qkv.weight",
+      "shape": [
+        288,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T008",
+      "original": "blocks.0.attn.qkv.bias",
+      "shape": [
+        288
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T009",
+      "original": "blocks.0.attn.project.0.weight",
+      "shape": [
+        96,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T010",
+      "original": "blocks.0.attn.project.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T011",
+      "original": "blocks.0.attn.pool_q.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T012",
+      "original": "blocks.0.attn.pool_q.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T013",
+      "original": "blocks.0.attn.pool_q.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T014",
+      "original": "blocks.0.attn.pool_k.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T015",
+      "original": "blocks.0.attn.pool_k.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T016",
+      "original": "blocks.0.attn.pool_k.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T017",
+      "original": "blocks.0.attn.pool_v.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T018",
+      "original": "blocks.0.attn.pool_v.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T019",
+      "original": "blocks.0.attn.pool_v.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T020",
+      "original": "blocks.0.mlp.0.weight",
+      "shape": [
+        384,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T021",
+      "original": "blocks.0.mlp.0.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T022",
+      "original": "blocks.0.mlp.3.weight",
+      "shape": [
+        96,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T023",
+      "original": "blocks.0.mlp.3.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T024",
+      "original": "blocks.1.norm1.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T025",
+      "original": "blocks.1.norm1.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T026",
+      "original": "blocks.1.norm2.weight",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T027",
+      "original": "blocks.1.norm2.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T028",
+      "original": "blocks.1.attn.rel_pos_h",
+      "shape": [
+        55,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T029",
+      "original": "blocks.1.attn.rel_pos_w",
+      "shape": [
+        55,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T030",
+      "original": "blocks.1.attn.rel_pos_t",
+      "shape": [
+        15,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T031",
+      "original": "blocks.1.attn.qkv.weight",
+      "shape": [
+        576,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T032",
+      "original": "blocks.1.attn.qkv.bias",
+      "shape": [
+        576
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T033",
+      "original": "blocks.1.attn.project.0.weight",
+      "shape": [
+        192,
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T034",
+      "original": "blocks.1.attn.project.0.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T035",
+      "original": "blocks.1.attn.pool_q.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T036",
+      "original": "blocks.1.attn.pool_q.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T037",
+      "original": "blocks.1.attn.pool_q.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T038",
+      "original": "blocks.1.attn.pool_k.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T039",
+      "original": "blocks.1.attn.pool_k.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T040",
+      "original": "blocks.1.attn.pool_k.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T041",
+      "original": "blocks.1.attn.pool_v.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T042",
+      "original": "blocks.1.attn.pool_v.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T043",
+      "original": "blocks.1.attn.pool_v.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T044",
+      "original": "blocks.1.mlp.0.weight",
+      "shape": [
+        768,
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T045",
+      "original": "blocks.1.mlp.0.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T046",
+      "original": "blocks.1.mlp.3.weight",
+      "shape": [
+        192,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T047",
+      "original": "blocks.1.mlp.3.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T048",
+      "original": "blocks.1.project.weight",
+      "shape": [
+        192,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T049",
+      "original": "blocks.1.project.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T050",
+      "original": "blocks.2.norm1.weight",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T051",
+      "original": "blocks.2.norm1.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T052",
+      "original": "blocks.2.norm2.weight",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T053",
+      "original": "blocks.2.norm2.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T054",
+      "original": "blocks.2.attn.rel_pos_h",
+      "shape": [
+        55,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T055",
+      "original": "blocks.2.attn.rel_pos_w",
+      "shape": [
+        55,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T056",
+      "original": "blocks.2.attn.rel_pos_t",
+      "shape": [
+        15,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T057",
+      "original": "blocks.2.attn.qkv.weight",
+      "shape": [
+        576,
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T058",
+      "original": "blocks.2.attn.qkv.bias",
+      "shape": [
+        576
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T059",
+      "original": "blocks.2.attn.project.0.weight",
+      "shape": [
+        192,
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T060",
+      "original": "blocks.2.attn.project.0.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T061",
+      "original": "blocks.2.attn.pool_q.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T062",
+      "original": "blocks.2.attn.pool_q.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T063",
+      "original": "blocks.2.attn.pool_q.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T064",
+      "original": "blocks.2.attn.pool_k.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T065",
+      "original": "blocks.2.attn.pool_k.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T066",
+      "original": "blocks.2.attn.pool_k.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T067",
+      "original": "blocks.2.attn.pool_v.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T068",
+      "original": "blocks.2.attn.pool_v.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T069",
+      "original": "blocks.2.attn.pool_v.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T070",
+      "original": "blocks.2.mlp.0.weight",
+      "shape": [
+        768,
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T071",
+      "original": "blocks.2.mlp.0.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T072",
+      "original": "blocks.2.mlp.3.weight",
+      "shape": [
+        192,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T073",
+      "original": "blocks.2.mlp.3.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T074",
+      "original": "blocks.3.norm1.weight",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T075",
+      "original": "blocks.3.norm1.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T076",
+      "original": "blocks.3.norm2.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T077",
+      "original": "blocks.3.norm2.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T078",
+      "original": "blocks.3.attn.rel_pos_h",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T079",
+      "original": "blocks.3.attn.rel_pos_w",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T080",
+      "original": "blocks.3.attn.rel_pos_t",
+      "shape": [
+        15,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T081",
+      "original": "blocks.3.attn.qkv.weight",
+      "shape": [
+        1152,
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T082",
+      "original": "blocks.3.attn.qkv.bias",
+      "shape": [
+        1152
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T083",
+      "original": "blocks.3.attn.project.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T084",
+      "original": "blocks.3.attn.project.0.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T085",
+      "original": "blocks.3.attn.pool_q.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T086",
+      "original": "blocks.3.attn.pool_q.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T087",
+      "original": "blocks.3.attn.pool_q.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T088",
+      "original": "blocks.3.attn.pool_k.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T089",
+      "original": "blocks.3.attn.pool_k.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T090",
+      "original": "blocks.3.attn.pool_k.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T091",
+      "original": "blocks.3.attn.pool_v.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T092",
+      "original": "blocks.3.attn.pool_v.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T093",
+      "original": "blocks.3.attn.pool_v.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T094",
+      "original": "blocks.3.mlp.0.weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T095",
+      "original": "blocks.3.mlp.0.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T096",
+      "original": "blocks.3.mlp.3.weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T097",
+      "original": "blocks.3.mlp.3.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T098",
+      "original": "blocks.3.project.weight",
+      "shape": [
+        384,
+        192
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T099",
+      "original": "blocks.3.project.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T100",
+      "original": "blocks.4.norm1.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T101",
+      "original": "blocks.4.norm1.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T102",
+      "original": "blocks.4.norm2.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T103",
+      "original": "blocks.4.norm2.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T104",
+      "original": "blocks.4.attn.rel_pos_h",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T105",
+      "original": "blocks.4.attn.rel_pos_w",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T106",
+      "original": "blocks.4.attn.rel_pos_t",
+      "shape": [
+        15,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T107",
+      "original": "blocks.4.attn.qkv.weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T108",
+      "original": "blocks.4.attn.qkv.bias",
+      "shape": [
+        1152
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T109",
+      "original": "blocks.4.attn.project.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T110",
+      "original": "blocks.4.attn.project.0.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T111",
+      "original": "blocks.4.attn.pool_q.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T112",
+      "original": "blocks.4.attn.pool_q.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T113",
+      "original": "blocks.4.attn.pool_q.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T114",
+      "original": "blocks.4.attn.pool_k.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T115",
+      "original": "blocks.4.attn.pool_k.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T116",
+      "original": "blocks.4.attn.pool_k.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T117",
+      "original": "blocks.4.attn.pool_v.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T118",
+      "original": "blocks.4.attn.pool_v.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T119",
+      "original": "blocks.4.attn.pool_v.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T120",
+      "original": "blocks.4.mlp.0.weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T121",
+      "original": "blocks.4.mlp.0.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T122",
+      "original": "blocks.4.mlp.3.weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T123",
+      "original": "blocks.4.mlp.3.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T124",
+      "original": "blocks.5.norm1.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T125",
+      "original": "blocks.5.norm1.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T126",
+      "original": "blocks.5.norm2.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T127",
+      "original": "blocks.5.norm2.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T128",
+      "original": "blocks.5.attn.rel_pos_h",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T129",
+      "original": "blocks.5.attn.rel_pos_w",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T130",
+      "original": "blocks.5.attn.rel_pos_t",
+      "shape": [
+        15,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T131",
+      "original": "blocks.5.attn.qkv.weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T132",
+      "original": "blocks.5.attn.qkv.bias",
+      "shape": [
+        1152
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T133",
+      "original": "blocks.5.attn.project.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T134",
+      "original": "blocks.5.attn.project.0.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T135",
+      "original": "blocks.5.attn.pool_q.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T136",
+      "original": "blocks.5.attn.pool_q.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T137",
+      "original": "blocks.5.attn.pool_q.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T138",
+      "original": "blocks.5.attn.pool_k.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T139",
+      "original": "blocks.5.attn.pool_k.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T140",
+      "original": "blocks.5.attn.pool_k.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T141",
+      "original": "blocks.5.attn.pool_v.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T142",
+      "original": "blocks.5.attn.pool_v.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T143",
+      "original": "blocks.5.attn.pool_v.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T144",
+      "original": "blocks.5.mlp.0.weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T145",
+      "original": "blocks.5.mlp.0.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T146",
+      "original": "blocks.5.mlp.3.weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T147",
+      "original": "blocks.5.mlp.3.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T148",
+      "original": "blocks.6.norm1.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T149",
+      "original": "blocks.6.norm1.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T150",
+      "original": "blocks.6.norm2.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T151",
+      "original": "blocks.6.norm2.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T152",
+      "original": "blocks.6.attn.rel_pos_h",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T153",
+      "original": "blocks.6.attn.rel_pos_w",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T154",
+      "original": "blocks.6.attn.rel_pos_t",
+      "shape": [
+        15,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T155",
+      "original": "blocks.6.attn.qkv.weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T156",
+      "original": "blocks.6.attn.qkv.bias",
+      "shape": [
+        1152
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T157",
+      "original": "blocks.6.attn.project.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T158",
+      "original": "blocks.6.attn.project.0.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T159",
+      "original": "blocks.6.attn.pool_q.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T160",
+      "original": "blocks.6.attn.pool_q.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T161",
+      "original": "blocks.6.attn.pool_q.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T162",
+      "original": "blocks.6.attn.pool_k.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T163",
+      "original": "blocks.6.attn.pool_k.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T164",
+      "original": "blocks.6.attn.pool_k.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T165",
+      "original": "blocks.6.attn.pool_v.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T166",
+      "original": "blocks.6.attn.pool_v.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T167",
+      "original": "blocks.6.attn.pool_v.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T168",
+      "original": "blocks.6.mlp.0.weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T169",
+      "original": "blocks.6.mlp.0.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T170",
+      "original": "blocks.6.mlp.3.weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T171",
+      "original": "blocks.6.mlp.3.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T172",
+      "original": "blocks.7.norm1.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T173",
+      "original": "blocks.7.norm1.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T174",
+      "original": "blocks.7.norm2.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T175",
+      "original": "blocks.7.norm2.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T176",
+      "original": "blocks.7.attn.rel_pos_h",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T177",
+      "original": "blocks.7.attn.rel_pos_w",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T178",
+      "original": "blocks.7.attn.rel_pos_t",
+      "shape": [
+        15,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T179",
+      "original": "blocks.7.attn.qkv.weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T180",
+      "original": "blocks.7.attn.qkv.bias",
+      "shape": [
+        1152
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T181",
+      "original": "blocks.7.attn.project.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T182",
+      "original": "blocks.7.attn.project.0.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T183",
+      "original": "blocks.7.attn.pool_q.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T184",
+      "original": "blocks.7.attn.pool_q.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T185",
+      "original": "blocks.7.attn.pool_q.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T186",
+      "original": "blocks.7.attn.pool_k.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T187",
+      "original": "blocks.7.attn.pool_k.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T188",
+      "original": "blocks.7.attn.pool_k.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T189",
+      "original": "blocks.7.attn.pool_v.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T190",
+      "original": "blocks.7.attn.pool_v.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T191",
+      "original": "blocks.7.attn.pool_v.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T192",
+      "original": "blocks.7.mlp.0.weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T193",
+      "original": "blocks.7.mlp.0.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T194",
+      "original": "blocks.7.mlp.3.weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T195",
+      "original": "blocks.7.mlp.3.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T196",
+      "original": "blocks.8.norm1.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T197",
+      "original": "blocks.8.norm1.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T198",
+      "original": "blocks.8.norm2.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T199",
+      "original": "blocks.8.norm2.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T200",
+      "original": "blocks.8.attn.rel_pos_h",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T201",
+      "original": "blocks.8.attn.rel_pos_w",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T202",
+      "original": "blocks.8.attn.rel_pos_t",
+      "shape": [
+        15,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T203",
+      "original": "blocks.8.attn.qkv.weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T204",
+      "original": "blocks.8.attn.qkv.bias",
+      "shape": [
+        1152
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T205",
+      "original": "blocks.8.attn.project.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T206",
+      "original": "blocks.8.attn.project.0.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T207",
+      "original": "blocks.8.attn.pool_q.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T208",
+      "original": "blocks.8.attn.pool_q.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T209",
+      "original": "blocks.8.attn.pool_q.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T210",
+      "original": "blocks.8.attn.pool_k.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T211",
+      "original": "blocks.8.attn.pool_k.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T212",
+      "original": "blocks.8.attn.pool_k.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T213",
+      "original": "blocks.8.attn.pool_v.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T214",
+      "original": "blocks.8.attn.pool_v.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T215",
+      "original": "blocks.8.attn.pool_v.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T216",
+      "original": "blocks.8.mlp.0.weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T217",
+      "original": "blocks.8.mlp.0.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T218",
+      "original": "blocks.8.mlp.3.weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T219",
+      "original": "blocks.8.mlp.3.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T220",
+      "original": "blocks.9.norm1.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T221",
+      "original": "blocks.9.norm1.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T222",
+      "original": "blocks.9.norm2.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T223",
+      "original": "blocks.9.norm2.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T224",
+      "original": "blocks.9.attn.rel_pos_h",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T225",
+      "original": "blocks.9.attn.rel_pos_w",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T226",
+      "original": "blocks.9.attn.rel_pos_t",
+      "shape": [
+        15,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T227",
+      "original": "blocks.9.attn.qkv.weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T228",
+      "original": "blocks.9.attn.qkv.bias",
+      "shape": [
+        1152
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T229",
+      "original": "blocks.9.attn.project.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T230",
+      "original": "blocks.9.attn.project.0.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T231",
+      "original": "blocks.9.attn.pool_q.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T232",
+      "original": "blocks.9.attn.pool_q.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T233",
+      "original": "blocks.9.attn.pool_q.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T234",
+      "original": "blocks.9.attn.pool_k.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T235",
+      "original": "blocks.9.attn.pool_k.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T236",
+      "original": "blocks.9.attn.pool_k.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T237",
+      "original": "blocks.9.attn.pool_v.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T238",
+      "original": "blocks.9.attn.pool_v.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T239",
+      "original": "blocks.9.attn.pool_v.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T240",
+      "original": "blocks.9.mlp.0.weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T241",
+      "original": "blocks.9.mlp.0.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T242",
+      "original": "blocks.9.mlp.3.weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T243",
+      "original": "blocks.9.mlp.3.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T244",
+      "original": "blocks.10.norm1.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T245",
+      "original": "blocks.10.norm1.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T246",
+      "original": "blocks.10.norm2.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T247",
+      "original": "blocks.10.norm2.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T248",
+      "original": "blocks.10.attn.rel_pos_h",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T249",
+      "original": "blocks.10.attn.rel_pos_w",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T250",
+      "original": "blocks.10.attn.rel_pos_t",
+      "shape": [
+        15,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T251",
+      "original": "blocks.10.attn.qkv.weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T252",
+      "original": "blocks.10.attn.qkv.bias",
+      "shape": [
+        1152
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T253",
+      "original": "blocks.10.attn.project.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T254",
+      "original": "blocks.10.attn.project.0.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T255",
+      "original": "blocks.10.attn.pool_q.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T256",
+      "original": "blocks.10.attn.pool_q.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T257",
+      "original": "blocks.10.attn.pool_q.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T258",
+      "original": "blocks.10.attn.pool_k.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T259",
+      "original": "blocks.10.attn.pool_k.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T260",
+      "original": "blocks.10.attn.pool_k.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T261",
+      "original": "blocks.10.attn.pool_v.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T262",
+      "original": "blocks.10.attn.pool_v.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T263",
+      "original": "blocks.10.attn.pool_v.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T264",
+      "original": "blocks.10.mlp.0.weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T265",
+      "original": "blocks.10.mlp.0.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T266",
+      "original": "blocks.10.mlp.3.weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T267",
+      "original": "blocks.10.mlp.3.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T268",
+      "original": "blocks.11.norm1.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T269",
+      "original": "blocks.11.norm1.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T270",
+      "original": "blocks.11.norm2.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T271",
+      "original": "blocks.11.norm2.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T272",
+      "original": "blocks.11.attn.rel_pos_h",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T273",
+      "original": "blocks.11.attn.rel_pos_w",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T274",
+      "original": "blocks.11.attn.rel_pos_t",
+      "shape": [
+        15,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T275",
+      "original": "blocks.11.attn.qkv.weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T276",
+      "original": "blocks.11.attn.qkv.bias",
+      "shape": [
+        1152
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T277",
+      "original": "blocks.11.attn.project.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T278",
+      "original": "blocks.11.attn.project.0.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T279",
+      "original": "blocks.11.attn.pool_q.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T280",
+      "original": "blocks.11.attn.pool_q.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T281",
+      "original": "blocks.11.attn.pool_q.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T282",
+      "original": "blocks.11.attn.pool_k.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T283",
+      "original": "blocks.11.attn.pool_k.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T284",
+      "original": "blocks.11.attn.pool_k.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T285",
+      "original": "blocks.11.attn.pool_v.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T286",
+      "original": "blocks.11.attn.pool_v.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T287",
+      "original": "blocks.11.attn.pool_v.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T288",
+      "original": "blocks.11.mlp.0.weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T289",
+      "original": "blocks.11.mlp.0.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T290",
+      "original": "blocks.11.mlp.3.weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T291",
+      "original": "blocks.11.mlp.3.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T292",
+      "original": "blocks.12.norm1.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T293",
+      "original": "blocks.12.norm1.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T294",
+      "original": "blocks.12.norm2.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T295",
+      "original": "blocks.12.norm2.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T296",
+      "original": "blocks.12.attn.rel_pos_h",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T297",
+      "original": "blocks.12.attn.rel_pos_w",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T298",
+      "original": "blocks.12.attn.rel_pos_t",
+      "shape": [
+        15,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T299",
+      "original": "blocks.12.attn.qkv.weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T300",
+      "original": "blocks.12.attn.qkv.bias",
+      "shape": [
+        1152
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T301",
+      "original": "blocks.12.attn.project.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T302",
+      "original": "blocks.12.attn.project.0.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T303",
+      "original": "blocks.12.attn.pool_q.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T304",
+      "original": "blocks.12.attn.pool_q.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T305",
+      "original": "blocks.12.attn.pool_q.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T306",
+      "original": "blocks.12.attn.pool_k.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T307",
+      "original": "blocks.12.attn.pool_k.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T308",
+      "original": "blocks.12.attn.pool_k.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T309",
+      "original": "blocks.12.attn.pool_v.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T310",
+      "original": "blocks.12.attn.pool_v.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T311",
+      "original": "blocks.12.attn.pool_v.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T312",
+      "original": "blocks.12.mlp.0.weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T313",
+      "original": "blocks.12.mlp.0.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T314",
+      "original": "blocks.12.mlp.3.weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T315",
+      "original": "blocks.12.mlp.3.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T316",
+      "original": "blocks.13.norm1.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T317",
+      "original": "blocks.13.norm1.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T318",
+      "original": "blocks.13.norm2.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T319",
+      "original": "blocks.13.norm2.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T320",
+      "original": "blocks.13.attn.rel_pos_h",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T321",
+      "original": "blocks.13.attn.rel_pos_w",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T322",
+      "original": "blocks.13.attn.rel_pos_t",
+      "shape": [
+        15,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T323",
+      "original": "blocks.13.attn.qkv.weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T324",
+      "original": "blocks.13.attn.qkv.bias",
+      "shape": [
+        1152
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T325",
+      "original": "blocks.13.attn.project.0.weight",
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T326",
+      "original": "blocks.13.attn.project.0.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T327",
+      "original": "blocks.13.attn.pool_q.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T328",
+      "original": "blocks.13.attn.pool_q.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T329",
+      "original": "blocks.13.attn.pool_q.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T330",
+      "original": "blocks.13.attn.pool_k.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T331",
+      "original": "blocks.13.attn.pool_k.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T332",
+      "original": "blocks.13.attn.pool_k.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T333",
+      "original": "blocks.13.attn.pool_v.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T334",
+      "original": "blocks.13.attn.pool_v.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T335",
+      "original": "blocks.13.attn.pool_v.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T336",
+      "original": "blocks.13.mlp.0.weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T337",
+      "original": "blocks.13.mlp.0.bias",
+      "shape": [
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T338",
+      "original": "blocks.13.mlp.3.weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T339",
+      "original": "blocks.13.mlp.3.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T340",
+      "original": "blocks.14.norm1.weight",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T341",
+      "original": "blocks.14.norm1.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T342",
+      "original": "blocks.14.norm2.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T343",
+      "original": "blocks.14.norm2.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T344",
+      "original": "blocks.14.attn.rel_pos_h",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T345",
+      "original": "blocks.14.attn.rel_pos_w",
+      "shape": [
+        27,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T346",
+      "original": "blocks.14.attn.rel_pos_t",
+      "shape": [
+        15,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T347",
+      "original": "blocks.14.attn.qkv.weight",
+      "shape": [
+        2304,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T348",
+      "original": "blocks.14.attn.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T349",
+      "original": "blocks.14.attn.project.0.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T350",
+      "original": "blocks.14.attn.project.0.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T351",
+      "original": "blocks.14.attn.pool_q.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T352",
+      "original": "blocks.14.attn.pool_q.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T353",
+      "original": "blocks.14.attn.pool_q.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T354",
+      "original": "blocks.14.attn.pool_k.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T355",
+      "original": "blocks.14.attn.pool_k.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T356",
+      "original": "blocks.14.attn.pool_k.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T357",
+      "original": "blocks.14.attn.pool_v.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T358",
+      "original": "blocks.14.attn.pool_v.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T359",
+      "original": "blocks.14.attn.pool_v.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T360",
+      "original": "blocks.14.mlp.0.weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T361",
+      "original": "blocks.14.mlp.0.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T362",
+      "original": "blocks.14.mlp.3.weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T363",
+      "original": "blocks.14.mlp.3.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T364",
+      "original": "blocks.14.project.weight",
+      "shape": [
+        768,
+        384
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T365",
+      "original": "blocks.14.project.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T366",
+      "original": "blocks.15.norm1.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T367",
+      "original": "blocks.15.norm1.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T368",
+      "original": "blocks.15.norm2.weight",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T369",
+      "original": "blocks.15.norm2.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T370",
+      "original": "blocks.15.attn.rel_pos_h",
+      "shape": [
+        13,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T371",
+      "original": "blocks.15.attn.rel_pos_w",
+      "shape": [
+        13,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T372",
+      "original": "blocks.15.attn.rel_pos_t",
+      "shape": [
+        15,
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T373",
+      "original": "blocks.15.attn.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T374",
+      "original": "blocks.15.attn.qkv.bias",
+      "shape": [
+        2304
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T375",
+      "original": "blocks.15.attn.project.0.weight",
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T376",
+      "original": "blocks.15.attn.project.0.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T377",
+      "original": "blocks.15.attn.pool_q.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T378",
+      "original": "blocks.15.attn.pool_q.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T379",
+      "original": "blocks.15.attn.pool_q.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T380",
+      "original": "blocks.15.attn.pool_k.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T381",
+      "original": "blocks.15.attn.pool_k.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T382",
+      "original": "blocks.15.attn.pool_k.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T383",
+      "original": "blocks.15.attn.pool_v.pool.weight",
+      "shape": [
+        96,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T384",
+      "original": "blocks.15.attn.pool_v.norm_act.0.weight",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T385",
+      "original": "blocks.15.attn.pool_v.norm_act.0.bias",
+      "shape": [
+        96
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T386",
+      "original": "blocks.15.mlp.0.weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T387",
+      "original": "blocks.15.mlp.0.bias",
+      "shape": [
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T388",
+      "original": "blocks.15.mlp.3.weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "export": "T389",
+      "original": "blocks.15.mlp.3.bias",
+      "shape": [
+        768
+      ],
+      "dtype": "torch.float32"
+    }
+  ]
+}

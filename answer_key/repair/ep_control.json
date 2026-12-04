@@ -1,0 +1,14 @@
+{
+ "case": "ep_control",
+ "model": "echoprime",
+ "export_id": "576267e9",
+ "control": true,
+ "ops": [],
+ "hurt": [
+  "ef"
+ ],
+ "touched": [],
+ "touched_elements": 0,
+ "n_tensors": 397,
+ "n_params": 34623872
+}

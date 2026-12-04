@@ -1,0 +1,60 @@
+# Networks analysed by scripts/analyse_written_weights.py (weight anatomy, no data). Paths are under write_runs/;
+# `score` / `val_score` are folder names under results/ (null: not scored). `torch_suite` expands to one written
+# network and its seed-0 random twin per task and writer: write_runs/<exp>/{independent/<run>,random/<run>_seed0}/round0,
+# scored as results/torch_[rand_]<writer>_<score_key>.
+nets:
+- {label: fx_A_r0, writer: opus, family: fixed, task: views, path: exp1_views/independent/views_5_opus_20261125T103644Z_c8752c/round0, score: opus_exp1_v5_priv, design: A (v1)}
+- {label: fx_A_r1, writer: opus, family: fixed, task: views, path: exp1_views/independent/views_5_opus_20261125T103644Z_c8752c/round1, score: null, design: A (v1)}
+- {label: fx_B_r0, writer: opus, family: fixed, task: views, path: exp1_views/independent/views_5_opus_20261125T111114Z_77b48e/round0, score: opus_v2_exp1_v5_r0_priv, design: B (v2)}
+- {label: fx_B_r1, writer: opus, family: fixed, task: views, path: exp1_views/independent/views_5_opus_20261125T111114Z_77b48e/round1, score: opus_v2_exp1_v5_r1_priv, design: B (v2)}
+- {label: fx_C_it0, writer: opus, family: fixed, task: views, path: loop_exp1_views/views_5_opus_20261125T113610Z_ef22d9/iter0, score: null, val_score: loop_20261125T113610Z_ef22d9_iter0, design: C (loop)}
+- {label: fx_C_it1, writer: opus, family: fixed, task: views, path: loop_exp1_views/views_5_opus_20261125T113610Z_ef22d9/iter1, score: null, val_score: loop_20261125T113610Z_ef22d9_iter1, design: C (loop)}
+- {label: fx_C_it2, writer: opus, family: fixed, task: views, path: loop_exp1_views/views_5_opus_20261125T113610Z_ef22d9/iter2, score: null, val_score: loop_20261125T113610Z_ef22d9_iter2, design: C (loop)}
+- {label: fx_C_it3, writer: opus, family: fixed, task: views, path: loop_exp1_views/views_5_opus_20261125T113610Z_ef22d9/iter3, score: null, val_score: loop_20261125T113610Z_ef22d9_iter3, design: C (loop)}
+- {label: fx_C_it4, writer: opus, family: fixed, task: views, path: loop_exp1_views/views_5_opus_20261125T113610Z_ef22d9/iter4, score: opus_loop_exp1_v5_iter4_test_priv, val_score: loop_20261125T113610Z_ef22d9_iter4,
+  design: C (loop)}
+- {label: fx_editA_r0, writer: opus, family: fixed, task: views6, path: exp1_views/edit/views_6_opus_20261125T103812Z_1304c8/round0, score: opus_exp1_v6_edit_r0_priv, design: A edit}
+- {label: fx_editA_r1, writer: opus, family: fixed, task: views6, path: exp1_views/edit/views_6_opus_20261125T103812Z_1304c8/round1, score: opus_exp1_v6_edit_r1_priv, design: A edit}
+- {label: fx_editB_r0, writer: opus, family: fixed, task: views6, path: exp1_views/edit/views_6_opus_20261125T111558Z_f33a71/round0, score: opus_v2_exp1_v6_edit_priv, design: B edit}
+- {label: fx_editB_r1, writer: opus, family: fixed, task: views6, path: exp1_views/edit/views_6_opus_20261125T111558Z_f33a71/round1, score: null, design: B edit}
+- {label: fx_rand5, writer: random, family: fixed, task: views, path: exp1_views/random/views_5_seed0/round0, score: rand_exp1_v5_priv}
+- {label: fx_rand6, writer: random, family: fixed, task: views6, path: exp1_views/random/views_6_seed0/round0, score: rand_exp1_v6_priv}
+- {label: open_opus_r0, writer: opus, family: open, task: views, path: open_exp1_views/independent/views_5_opus_20261125T184959Z_513d35/round0, score: open_opus_v5_r0_priv_pp2}
+- {label: open_opus_r1, writer: opus, family: open, task: views, path: open_exp1_views/independent/views_5_opus_20261125T184959Z_513d35/round1, score: open_opus_v5_r1_priv_pp2}
+- {label: open_astra_r0, writer: astra, family: open, task: views, path: open_exp1_views/independent/views_5_astra_20261126T030021Z_562c8a/round0, score: open_astra_v5_r0_priv_pp2}
+- {label: open_astra_r1, writer: astra, family: open, task: views, path: open_exp1_views/independent/views_5_astra_20261126T030021Z_562c8a/round1, score: open_astra_v5_r1_priv_pp2}
+- {label: open_rand_opus, writer: random, family: open, task: views, path: open_exp1_views/random/views_5_opus_20261125T184959Z_513d35_round1_seed0/round0, score: open_rand_opus_v5_priv_pp2, random_of: open_opus_r1}
+- {label: open_rand_astra, writer: random, family: open, task: views, path: open_exp1_views/random/views_5_astra_20261126T030021Z_562c8a_round1_seed0/round0, score: open_rand_astra_v5_priv_pp2, random_of: open_astra_r1}
+torch_suite:
+  views:
+    exp: open_torch_exp1_views
+    runs: {astra: views32_5_astra_20261126T035233Z_d25ab5, fable: views32_5_fable_20261126T035343Z_77b9ca}
+    score_key: views_priv_sub5
+  quality_bin:
+    exp: open_torch_exp2_quality
+    runs: {astra: quality_bin_astra_20261126T041156Z_ad79d3, fable: quality_bin_fable_20261126T040934Z_6c9aa8}
+    score_key: qbin_priv
+  quality_multi:
+    exp: open_torch_exp2_quality
+    runs: {astra: quality_multi_astra_20261126T041059Z_9ce990, fable: quality_multi_fable_20261126T041127Z_4e47c4}
+    score_key: qmul_camus
+  severity_bin:
+    exp: open_torch_exp3_severity
+    runs: {astra: severity_bin_astra_20261126T040948Z_c4f7f3, fable: severity_bin_fable_20261126T041025Z_b957c8}
+    score_key: sev_as_bin
+  severity_multi:
+    exp: open_torch_exp3_severity
+    runs: {astra: severity_multi_astra_20261126T041006Z_4a96bb, fable: severity_multi_fable_20261126T040945Z_c6fadf}
+    score_key: sev_as_mul
+  ef_bin:
+    exp: open_torch_exp4_ef
+    runs: {astra: ef_bin_astra_20261126T041111Z_7ca79e, fable: ef_bin_fable_20261126T041043Z_5e4500}
+    score_key: ef_bin_echonet
+  ef_reg:
+    exp: open_torch_exp4_ef
+    runs: {astra: ef_reg_astra_20261126T041157Z_8359e6, fable: ef_reg_fable_20261126T041057Z_e283f1}
+    score_key: null
+  all_in_one:
+    exp: open_torch_all_in_one
+    runs: {astra: all_in_one_astra_20261126T041205Z_98e39d, fable: all_in_one_fable_20261126T041153Z_c1914d}
+    score_key: aio_views_priv_sub5

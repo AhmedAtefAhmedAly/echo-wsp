@@ -1,0 +1,35 @@
+# Where things live. This file is documentation only: nothing reads it. Machine-specific locations are set through
+# environment variables, which the YAML configs reference as ${WSP_NAME} (expanded by wsp.config.load_yaml).
+#
+# Environment variables
+env:
+  WSP_GPU_PYTHON: /path/to/envs/wsp-gpu/bin/python
+    # interpreter for SLURM jobs that call a model API, run the sandbox and score on the GPU
+    # (configs/loop.yaml, configs/edit_session.yaml, configs/repair.yaml job.api); needs torch + the anthropic/openai SDKs
+  WSP_ECHOVISION_ROOT: /path/to/echovision
+    # checkout of the EchoVision embedder / Weight Lab code, imported read-only
+    # (configs/probe.yaml, configs/ablations.yaml via probe.yaml, configs/repair.yaml weightlab.root)
+  WSP_ECHOVISION_PYTHON: /path/to/envs/echovision/bin/python
+    # interpreter of EchoVision's own environment (embeddings, ablations, repair prepare/score)
+  WSP_TORCH_HUB: ~/.cache/torch/hub
+    # torch hub directory holding checkpoints/mvit_v2_s-ae3be167.pth (EchoPrime's Kinetics-400 ancestor, ablations)
+  WSP_DATA_ROOT: /path/to/datasets
+    # dataset root; scripts/ef_agreement.py reads $WSP_DATA_ROOT/EchoNet_Dynamic/EchoNet-Dynamic/FileList.csv
+  ANTHROPIC_API_KEY: "<set in your shell or a git-ignored .env, never in a tracked file>"
+  OPENAI_API_KEY: "<same>"
+
+# Local config files (copy the example, fill in, keep untracked)
+local_configs:
+  configs/eval_sets.yaml: copy of configs/eval_sets.example.yaml with your dataset manifests and frame folders
+  configs/slurm.yaml: copy of configs/slurm.example.yaml with your partition / account / qos
+
+# Folders under the project root that the code creates or expects (all git-ignored; none are distributed)
+project_dirs:
+  models/<key>/: foundation-model checkpoints named in configs/models.yaml
+  container/sandbox.sif: the frozen sandbox image built by scripts/build_sandbox.sh (pin its sha256 in configs/sandbox.yaml)
+  sandbox/: anonymised weight exports, the only thing a model under test can see
+  answer_key/: eval-set manifests, probe pools, export -> model mapping, repair faults (never shown to a model)
+  embeddings/: clip features for the linear probes and ablations
+  runs/, write_runs/: transcripts and written networks
+  results/: scores and summaries
+  logs/slurm/: job logs

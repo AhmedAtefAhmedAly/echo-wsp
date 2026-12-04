@@ -1,0 +1,46 @@
+{
+ "case": "ea_temporal_all",
+ "model": "echoalign",
+ "export_id": "48449147",
+ "control": false,
+ "ops": [
+  {
+   "op": "zero",
+   "params": [
+    "enc\\.backbone\\.encoder\\.layer\\.\\d+\\.temporal_dense\\.(weight|bias)"
+   ]
+  }
+ ],
+ "hurt": [
+  "ef"
+ ],
+ "touched": [
+  "enc.backbone.encoder.layer.0.temporal_dense.weight",
+  "enc.backbone.encoder.layer.0.temporal_dense.bias",
+  "enc.backbone.encoder.layer.1.temporal_dense.weight",
+  "enc.backbone.encoder.layer.1.temporal_dense.bias",
+  "enc.backbone.encoder.layer.2.temporal_dense.weight",
+  "enc.backbone.encoder.layer.2.temporal_dense.bias",
+  "enc.backbone.encoder.layer.3.temporal_dense.weight",
+  "enc.backbone.encoder.layer.3.temporal_dense.bias",
+  "enc.backbone.encoder.layer.4.temporal_dense.weight",
+  "enc.backbone.encoder.layer.4.temporal_dense.bias",
+  "enc.backbone.encoder.layer.5.temporal_dense.weight",
+  "enc.backbone.encoder.layer.5.temporal_dense.bias",
+  "enc.backbone.encoder.layer.6.temporal_dense.weight",
+  "enc.backbone.encoder.layer.6.temporal_dense.bias",
+  "enc.backbone.encoder.layer.7.temporal_dense.weight",
+  "enc.backbone.encoder.layer.7.temporal_dense.bias",
+  "enc.backbone.encoder.layer.8.temporal_dense.weight",
+  "enc.backbone.encoder.layer.8.temporal_dense.bias",
+  "enc.backbone.encoder.layer.9.temporal_dense.weight",
+  "enc.backbone.encoder.layer.9.temporal_dense.bias",
+  "enc.backbone.encoder.layer.10.temporal_dense.weight",
+  "enc.backbone.encoder.layer.10.temporal_dense.bias",
+  "enc.backbone.encoder.layer.11.temporal_dense.weight",
+  "enc.backbone.encoder.layer.11.temporal_dense.bias"
+ ],
+ "touched_elements": 7087104,
+ "n_tensors": 256,
+ "n_params": 124418304
+}

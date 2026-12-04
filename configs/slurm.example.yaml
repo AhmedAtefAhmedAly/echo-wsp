@@ -1,0 +1,8 @@
+# Copy to configs/slurm.yaml and fill in your cluster's SLURM settings.
+partition: gpu
+account: my-account
+qos: normal
+gres: "gpu:1"
+cpus_per_task: 8
+mem: 64G
+time: "04:00:00"

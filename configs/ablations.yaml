@@ -1,0 +1,101 @@
+# Weight ablations of the echo foundation models (scripts/ablate_weights.py). Each variant changes a trained
+# encoder's weights in memory, re-embeds the clips with EchoVision's own embedder (as configs/probe.yaml does),
+# and refits the same linear probes (wsp.probe.run) on the same frozen test sets. The unablated encoder runs
+# through the identical path as variant `baseline`, so every delta is within one pipeline.
+#
+# Model loading, EchoVision root/env, probe C grid and the per-set train/val splits come from configs/probe.yaml.
+seed: 20261127
+bootstrap: 1000            # paired study-level bootstrap of the test set (wsp.scoring.metrics.bootstrap_ci)
+
+# Probe training pools are subsampled from answer_key/probe_sets/<set>.csv (at most this many clips per class);
+# test sets are the full frozen eval sets.
+pool:
+  train_per_class: 400
+  val_per_class: 150
+
+tasks: [views_private_multi, ef_echonet_binary, quality_private_binary]
+
+# Per model: `module` is the attribute path from EchoVision's embedder object to the encoder whose parameters
+# are changed; parameter names below are relative to it. `stats` are weight-only measurements stored with the
+# results. Each variant is a list of ops applied in order to a fresh copy of the trained weights.
+#
+# ops (wsp/ablation.py):
+#   key_bias   {params, slice, heads, mode}   per-head key-bias edits; slice picks the key third of a fused qkv bias
+#              mode: zero | head_const (each head's vector -> its own mean) | cross_head_mean (every head -> the
+#              block's mean head vector) | shuffle_heads (permute heads, seeded) | zero_dims (only dims [lo, hi) of
+#              each head)
+#   revert     {ancestor, prefixes}          parameters under these name prefixes take the ancestor's tensor
+#   copy       {map: {dst: src}}             every parameter whose name contains dst takes the one named with src
+#   zero       {params}                      parameters matching the regex are set to 0
+#   low_rank   {params, rank}                matrices matching the regex -> best rank-r approximation (conv kernels
+#              are flattened to out x rest); rank "tail_drop" = the steepest singular-value drop within the last
+#              10% of each matrix's spectrum (cuts only its near-null tail)
+models:
+  echojepa:
+    module: model
+    stats:
+      - {kind: key_bias, params: '^blocks\.\d+\.attn\.qkv\.bias$', slice: [1024, 2048], heads: 16, rotated_dims: 60}
+    variants:
+      baseline: []
+      kbias_zero: [{op: key_bias, params: '^blocks\.\d+\.attn\.qkv\.bias$', slice: [1024, 2048], heads: 16, mode: zero}]
+      # the last 4 of 64 dims per head are not rotated (RoPE split 20/20/20/4): zeroing them must change nothing
+      kbias_zero_unrotated: [{op: key_bias, params: '^blocks\.\d+\.attn\.qkv\.bias$', slice: [1024, 2048], heads: 16, mode: zero_dims, dims: [60, 64]}]
+      kbias_head_const: [{op: key_bias, params: '^blocks\.\d+\.attn\.qkv\.bias$', slice: [1024, 2048], heads: 16, mode: head_const}]
+      kbias_cross_head_mean: [{op: key_bias, params: '^blocks\.\d+\.attn\.qkv\.bias$', slice: [1024, 2048], heads: 16, mode: cross_head_mean}]
+      kbias_shuffle_heads: [{op: key_bias, params: '^blocks\.\d+\.attn\.qkv\.bias$', slice: [1024, 2048], heads: 16, mode: shuffle_heads}]
+
+  echofm:
+    module: model
+    stats:
+      - {kind: key_bias, params: '^blocks\.\d+\.attn\.k\.bias$', heads: 16}
+    variants:
+      baseline: []
+      kbias_zero: [{op: key_bias, params: '^blocks\.\d+\.attn\.k\.bias$', heads: 16, mode: zero}]
+
+  echoprime:
+    module: ep.echo_encoder
+    # torchvision MViTv2-S, Kinetics-400 (the public ancestor); the echo head (head.1, 768 -> 512) has no ancestor
+    ancestor: ${WSP_TORCH_HUB}/checkpoints/mvit_v2_s-ae3be167.pth
+    stats:
+      - {kind: rel_change, groups: {stem: [conv_proj.], stage1: [blocks.0.], stage2: [blocks.1., blocks.2.],
+          stage3a: [blocks.3., blocks.4., blocks.5., blocks.6., blocks.7., blocks.8.],
+          stage3b: [blocks.9., blocks.10., blocks.11., blocks.12., blocks.13.], stage4: [blocks.14., blocks.15.],
+          final_norm: [norm.]}}
+    variants:
+      baseline: []
+      k400_stem: [{op: revert, prefixes: [conv_proj.]}]
+      k400_stage1: [{op: revert, prefixes: [blocks.0.]}]
+      k400_stage2: [{op: revert, prefixes: [blocks.1., blocks.2.]}]
+      k400_stage3a: [{op: revert, prefixes: [blocks.3., blocks.4., blocks.5., blocks.6., blocks.7., blocks.8.]}]
+      k400_stage3b: [{op: revert, prefixes: [blocks.9., blocks.10., blocks.11., blocks.12., blocks.13.]}]
+      k400_stage4: [{op: revert, prefixes: [blocks.14., blocks.15.]}]
+      k400_final_norm: [{op: revert, prefixes: [norm.]}]
+      k400_all_but_head: [{op: revert, prefixes: [conv_proj., pos_encoding., blocks., norm.]}]
+
+  echoalign:
+    module: model.encoder.backbone
+    stats:
+      - {kind: pair_corr, map: {temporal_attention.attention.qkv.weight: attention.attention.qkv.weight,
+                                temporal_attention.output.dense.weight: attention.output.dense.weight}}
+    variants:
+      baseline: []
+      temporal_from_spatial: [{op: copy, map: {temporal_attention.attention.qkv: attention.attention.qkv,
+                                               temporal_attention.output.dense: attention.output.dense}}]
+      temporal_from_spatial_with_norm: [{op: copy, map: {temporal_attention.attention.qkv: attention.attention.qkv,
+                                                         temporal_attention.output.dense: attention.output.dense,
+                                                         temporal_layernorm: layernorm_before}}]
+      temporal_removed: [{op: zero, params: '\.temporal_dense\.(weight|bias)$'}]
+
+  echoclip:
+    module: model.visual
+    stats:
+      - {kind: sv_drop, params: '^(trunk|head)\..*\.weight$', min_dim: 256}
+    variants:
+      baseline: []
+      # stage-3 matrices are the only ones wider than 512 in both dimensions: truncation there is a real cut
+      s3_rank768: [{op: low_rank, params: '^trunk\.stages\.3\.(downsample\.1|blocks\.\d+\.mlp\.fc[12])\.weight$', rank: 768}]
+      s3_rank512: [{op: low_rank, params: '^trunk\.stages\.3\.(downsample\.1|blocks\.\d+\.mlp\.fc[12])\.weight$', rank: 512}]
+      s3_rank256: [{op: low_rank, params: '^trunk\.stages\.3\.(downsample\.1|blocks\.\d+\.mlp\.fc[12])\.weight$', rank: 256}]
+      # stage-2 matrices are 512 wide, so their steepest drop sits at the end of their spectrum
+      s2_fc1_tail_drop: [{op: low_rank, params: '^trunk\.stages\.2\.blocks\.\d+\.mlp\.fc1\.weight$', rank: tail_drop}]
+      s2_fc1_rank256: [{op: low_rank, params: '^trunk\.stages\.2\.blocks\.\d+\.mlp\.fc1\.weight$', rank: 256}]
